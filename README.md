@@ -3,7 +3,7 @@
 A Paper plugin that adds a configurable **Time** currency, passive earning with
 AFK support, a chest-GUI shop, admin commands, and a PlaceholderAPI expansion.
 
-Repository: https://github.com/RobIsACoder/timeshhop
+Repository: https://github.com/RobIsACoder/timeshop
 
 ## Requirements
 
@@ -113,7 +113,7 @@ and replaces the running plugin file. Restart the server afterward.
 ```yaml
 updates:
   enabled: true
-  url: "https://raw.githubusercontent.com/RobIsACoder/timeshhop/main/TimeShop.jar"
+  url: "https://raw.githubusercontent.com/RobIsACoder/timeshop/main/TimeShop.jar"
   sha256: "780929e6d5cafa06a747c604f0c04f587a36d101191e000a374b13e2fc303231"
   allow-http: false
   allow-unverified: false
