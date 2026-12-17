@@ -1,0 +1,95 @@
+# TimeShop configuration
+
+currency:
+  # Display name used in messages, lore and placeholders.
+  name: "Time"
+  # Balance used when a player has no saved balance yet.
+  starting-balance: 0.0
+  # Decimal places for stored balances, prices and display.
+  decimals: 2
+  # Java format pattern used by %timeshop_time% and message placeholders.
+  format: "%.2f"
+
+earning:
+  # How often Time is paid: SECOND, MINUTE or HOUR.
+  # Only the matching per-* and afk-per-* pair below is used.
+  interval: SECOND
+  # Time added to every online player each interval.
+  per-second: 1.0
+  per-minute: 60.0
+  per-hour: 3600.0
+  # Time added each interval while AFK (replaces the normal amount).
+  afk-per-second: 0.5
+  afk-per-minute: 30.0
+  afk-per-hour: 1800.0
+  # Seconds without activity before a player counts as AFK. Set to 0 to disable AFK detection.
+  afk-after-seconds: 300
+  # Seconds between automatic balance saves. Balances also save on quit and shutdown.
+  save-interval-seconds: 60
+
+shop:
+  # Chest rows, 1 to 6. The shop holds rows * 9 items.
+  rows: 6
+  # GUI title. Placeholders: %balance%, %time%, %time_name%
+  title: "&8Time Shop &7(%balance%)"
+  # Default price lore appended to shop items.
+  # Edit here for every item, or add a 'price-lore' list in shop.yml per item.
+  # Placeholders: %price%, %amount%, %number%, %item%, %time_name%
+  price-lore:
+    - "&7Price: &e%price% %time_name%"
+    - "&7Amount: &f%amount%"
+    - "&eClick to buy"
+
+updates:
+  # Allows /timeadmin update to download a newer jar from a direct URL.
+  enabled: false
+  # Direct jar URL. GitHub release asset URLs work, including /releases/latest/download/...
+  url: ""
+  # SHA-256 checksum of the target jar. Required unless allow-unverified is true.
+  sha256: ""
+  # Allow plain HTTP URLs. Use only on trusted networks.
+  allow-http: false
+  # Allow installing a jar with no checksum. Not recommended.
+  allow-unverified: false
+
+messages:
+  shop-purchased: "&aPurchased &f%amount%x %item% &afor &e%price% %time_name%&a. Balance: &e%balance%"
+  shop-purchased-dropped: "&aPurchased &f%amount%x %item% &afor &e%price% %time_name%&a. &e%dropped% &adropped at your feet. Balance: &e%balance%"
+  shop-insufficient: "&cYou need &e%needed% %time_name% &cmore for that."
+  shop-balances-invalid: "&cPurchases are temporarily disabled because balances.yml is invalid."
+  shop-empty: "&7The Time Shop is empty."
+  shop-player-only: "&cOnly players can open the Time Shop."
+  admin-no-permission: "&cYou do not have permission to use TimeShop admin commands."
+  admin-usage: "&eUsage: /timeadmin <shop add <price> <amount>|shop remove <number>|shop list|give <player> <amount>|take <player> <amount>|reload|update|selftest>"
+  admin-player-only: "&cOnly players can add held items to the shop."
+  admin-player-not-found: "&cPlayer not found: &f%player%"
+  admin-hold-item: "&cYou must hold an item to add it to the shop."
+  admin-invalid-price: "&cPrice must be a number of 0 or more."
+  admin-invalid-amount: "&cAmount must be a whole number from 1 to 64."
+  admin-invalid-currency: "&cCurrency amount must be a positive number."
+  admin-shop-invalid: "&cshop.yml is invalid. Fix it and run /timeadmin reload."
+  admin-balances-invalid: "&cbalances.yml is invalid. Fix it and restart the server."
+  admin-shop-full: "&cThe shop is full (%max% items max)."
+  admin-added: "&aAdded shop item &f#%number%&a: &f%item% &7x%amount% &afor &e%price% %time_name%&a."
+  admin-removed: "&aRemoved shop item &f#%number%&a."
+  admin-not-found: "&cNo shop item with number &f%number%&c."
+  admin-list-header: "&eTime Shop items:"
+  admin-list-line: "&f#%number% &7- &f%item% &7x%amount% &7- &e%price% %time_name%"
+  admin-list-empty: "&7The shop has no items."
+  admin-give: "&aGave &e%amount% %time_name% &ato &f%player%&a. New balance: &e%balance%"
+  admin-take: "&aTook &e%amount% %time_name% &afrom &f%player%&a. New balance: &e%balance%"
+  admin-give-notify: "&aYou received &e%amount% %time_name% &afrom an admin. Balance: &e%balance%"
+  admin-take-notify: "&eAn admin took &e%amount% %time_name% &efrom your balance. Balance: &e%balance%"
+  admin-reloaded: "&aTimeShop configuration and shop reloaded."
+  update-disabled: "&eUpdates are disabled in config.yml."
+  update-no-url: "&cNo update URL configured. Set updates.url in config.yml."
+  update-insecure-url: "&cThe update URL must use HTTPS unless updates.allow-http is true."
+  update-checksum-required: "&cSet updates.sha256 or updates.allow-unverified: true before using /timeadmin update."
+  update-checksum-invalid: "&cThe SHA-256 must be exactly 64 hex characters."
+  update-in-progress: "&eAn update check is already running."
+  update-downloading: "&eChecking for a TimeShop update..."
+  update-failed: "&cUpdate failed: &f%error%"
+  update-invalid-jar: "&cThe downloaded jar is not a valid TimeShop plugin."
+  update-not-jar: "&cThis server is not running TimeShop from a jar file."
+  update-up-to-date: "&aTimeShop is already up to date (&f%version%&a)."
+  update-installed: "&aUpdated TimeShop from &f%old% &ato &f%new%&a. Restart the server to load it. Backup: &f%backup%&a."

@@ -1,0 +1,16 @@
+# Time Shop items. Managed by /timeadmin shop add and /timeadmin shop remove,
+# but every field is editable by hand.
+#
+# Each list entry supports:
+#   id: stable entry id used by open GUIs (generated when missing or duplicated)
+#   item: base64-encoded base item written by /timeadmin shop add
+#   material: readable material name, used as a fallback if item is absent
+#   price: cost in Time
+#   amount: quantity delivered per purchase (1-64)
+#   name: optional display name override, supports & colors and placeholders
+#   lore: optional list of base lore lines, replaces the base item lore
+#   price-lore: optional list overriding shop.price-lore for this item
+#
+# Placeholders for name, lore and price-lore:
+#   %price% %amount% %number% %item% %time_name%
+items: []
