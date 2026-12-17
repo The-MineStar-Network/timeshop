@@ -26,8 +26,22 @@ jobs:
           java-version: '25'
           cache: maven
 
+      - name: Ensure Maven
+        run: |
+          mvn -version || (sudo apt-get update && sudo apt-get install -y maven)
+
       - name: Build plugin
-        run: mvn -B -DskipTests package
+        run: |
+          set -o pipefail
+          mvn -B -DskipTests package 2>&1 | tee build.log
+
+      - name: Show build log on failure
+        if: failure()
+        run: |
+          echo '### Build log' >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          tail -200 build.log >> "$GITHUB_STEP_SUMMARY" || true
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
 
       - name: Prepare release jar
         run: |
