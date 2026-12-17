@@ -1,323 +1,323 @@
-=== TimeShop 1.1.2 default config run (earning.interval: SECOND) ===
- - PlaceholderAPI (2.12.3), TimeShop (1.1.2)
-[00:02:45 INFO]: [PlaceholderAPI] Loading server plugin PlaceholderAPI v2.12.3
-[00:02:46 INFO]: [TimeShop] Loading server plugin TimeShop v1.1.2
-[00:02:56 INFO]: [PlaceholderAPI] Enabling PlaceholderAPI v2.12.3
-[00:02:57 INFO]: [PlaceholderAPI] Fetching available expansion information...
-[00:02:57 INFO]: [TimeShop] Enabling TimeShop v1.1.2
-[00:02:57 INFO]: [PlaceholderAPI] Successfully registered internal expansion: timeshop [1.1.2]
-[00:02:57 INFO]: [TimeShop] Registered PlaceholderAPI expansion %timeshop_time%.
-[00:02:57 INFO]: [TimeShop] TimeShop enabled.
-[00:03:17 INFO]: [PlaceholderAPI] Placeholder expansion registration initializing...
-[00:04:35 INFO]: Done (130.619s)! For help, type "help"
-[00:04:35 INFO]: [SELFTEST] Starting TimeShop self-test
-[00:04:35 INFO]: [SELFTEST] OK: command 'timeshop' is registered with an executor
-[00:04:35 INFO]: [SELFTEST] OK: command 'timeadmin' is registered with an executor
-[00:04:35 INFO]: [SELFTEST] OK: timeshop has time and tshop aliases
-[00:04:35 INFO]: [SELFTEST] OK: config has 'currency.name'
-[00:04:35 INFO]: [SELFTEST] OK: config has 'currency.starting-balance'
-[00:04:35 INFO]: [SELFTEST] OK: config has 'currency.decimals'
-[00:04:35 INFO]: [SELFTEST] OK: config has 'currency.format'
-[00:04:35 INFO]: [SELFTEST] OK: config has 'earning.interval'
-[00:04:35 INFO]: [SELFTEST] OK: config has 'earning.per-second'
-[00:04:35 INFO]: [SELFTEST] OK: config has 'earning.per-minute'
-[00:04:35 INFO]: [SELFTEST] OK: config has 'earning.per-hour'
-[00:04:35 INFO]: [SELFTEST] OK: config has 'earning.afk-per-second'
-[00:04:35 INFO]: [SELFTEST] OK: config has 'earning.afk-per-minute'
-[00:04:35 INFO]: [SELFTEST] OK: config has 'earning.afk-per-hour'
-[00:04:35 INFO]: [SELFTEST] OK: config has 'earning.afk-after-seconds'
-[00:04:35 INFO]: [SELFTEST] OK: config has 'shop.rows'
-[00:04:35 INFO]: [SELFTEST] OK: config has 'shop.title'
-[00:04:35 INFO]: [SELFTEST] OK: config has 'shop.price-lore'
-[00:04:35 INFO]: [SELFTEST] OK: message 'shop-purchased' is configured
-[00:04:35 INFO]: [SELFTEST] OK: message 'shop-purchased-dropped' is configured
-[00:04:35 INFO]: [SELFTEST] OK: message 'shop-insufficient' is configured
-[00:04:35 INFO]: [SELFTEST] OK: message 'shop-balances-invalid' is configured
-[00:04:35 INFO]: [SELFTEST] OK: message 'shop-empty' is configured
-[00:04:35 INFO]: [SELFTEST] OK: message 'shop-player-only' is configured
-[00:04:35 INFO]: [SELFTEST] OK: message 'admin-no-permission' is configured
-[00:04:35 INFO]: [SELFTEST] OK: message 'admin-usage' is configured
-[00:04:35 INFO]: [SELFTEST] OK: message 'admin-player-only' is configured
-[00:04:35 INFO]: [SELFTEST] OK: message 'admin-player-not-found' is configured
-[00:04:35 INFO]: [SELFTEST] OK: message 'admin-hold-item' is configured
-[00:04:35 INFO]: [SELFTEST] OK: message 'admin-invalid-price' is configured
-[00:04:35 INFO]: [SELFTEST] OK: message 'admin-invalid-amount' is configured
-[00:04:35 INFO]: [SELFTEST] OK: message 'admin-invalid-currency' is configured
-[00:04:35 INFO]: [SELFTEST] OK: message 'admin-shop-invalid' is configured
-[00:04:35 INFO]: [SELFTEST] OK: message 'admin-balances-invalid' is configured
-[00:04:35 INFO]: [SELFTEST] OK: message 'admin-shop-full' is configured
-[00:04:35 INFO]: [SELFTEST] OK: message 'admin-added' is configured
-[00:04:35 INFO]: [SELFTEST] OK: message 'admin-removed' is configured
-[00:04:35 INFO]: [SELFTEST] OK: message 'admin-not-found' is configured
-[00:04:35 INFO]: [SELFTEST] OK: message 'admin-list-header' is configured
-[00:04:35 INFO]: [SELFTEST] OK: message 'admin-list-line' is configured
-[00:04:35 INFO]: [SELFTEST] OK: message 'admin-list-empty' is configured
-[00:04:35 INFO]: [SELFTEST] OK: message 'admin-give' is configured
-[00:04:35 INFO]: [SELFTEST] OK: message 'admin-take' is configured
-[00:04:35 INFO]: [SELFTEST] OK: message 'admin-give-notify' is configured
-[00:04:35 INFO]: [SELFTEST] OK: message 'admin-take-notify' is configured
-[00:04:35 INFO]: [SELFTEST] OK: message 'admin-reloaded' is configured
-[00:04:35 INFO]: [SELFTEST] OK: message 'update-disabled' is configured
-[00:04:35 INFO]: [SELFTEST] OK: message 'update-no-url' is configured
-[00:04:35 INFO]: [SELFTEST] OK: message 'update-insecure-url' is configured
-[00:04:35 INFO]: [SELFTEST] OK: message 'update-checksum-required' is configured
-[00:04:35 INFO]: [SELFTEST] OK: message 'update-checksum-invalid' is configured
-[00:04:35 INFO]: [SELFTEST] OK: message 'update-in-progress' is configured
-[00:04:35 INFO]: [SELFTEST] OK: message 'update-downloading' is configured
-[00:04:35 INFO]: [SELFTEST] OK: message 'update-failed' is configured
-[00:04:35 INFO]: [SELFTEST] OK: message 'update-invalid-jar' is configured
-[00:04:35 INFO]: [SELFTEST] OK: message 'update-not-jar' is configured
-[00:04:35 INFO]: [SELFTEST] OK: message 'update-up-to-date' is configured
-[00:04:35 INFO]: [SELFTEST] OK: message 'update-installed' is configured
-[00:04:35 INFO]: [SELFTEST] OK: formatBalance uses the configured currency format
-[00:04:35 INFO]: [SELFTEST] OK: formatRaw trims trailing zeros
-[00:04:36 INFO]: [SELFTEST] OK: active player earns the configured interval rate
-[00:04:36 INFO]: [SELFTEST] OK: AFK player earns the configured AFK interval rate
-[00:04:36 INFO]: [SELFTEST] OK: AFK bypass permission keeps the normal rate
-[00:04:36 INFO]: [SELFTEST] OK: addBalance adds currency
-[00:04:36 INFO]: [SELFTEST] OK: removeBalance clamps the balance at zero
-[00:04:36 INFO]: [SELFTEST] OK: PlaceholderAPI expansion 'timeshop' is registered
-[00:04:36 INFO]: [SELFTEST] OK: PAPI %timeshop_time% returns the formatted balance
-[00:04:36 INFO]: [SELFTEST] OK: PAPI %timeshop_time_raw% returns the raw balance
-[00:04:36 INFO]: [SELFTEST] OK: PAPI %timeshop_currency% returns the currency name
-[00:04:36 INFO]: [SELFTEST] OK: currency placeholder works without a player
-[00:04:36 WARN]: [TimeShop] balances.yml could not be parsed; backing it up to balances.yml.invalid.bak.
-[00:04:36 INFO]: [SELFTEST] OK: malformed balances.yml is marked write-blocked
-[00:04:36 INFO]: [SELFTEST] OK: malformed balances.yml is backed up
-[00:04:36 INFO]: [SELFTEST] OK: blocked balances reject additions and removals
-[00:04:36 INFO]: [SELFTEST] OK: blocked balances do not accrue earning
-[00:04:36 INFO]: [SELFTEST] OK: malformed balances.yml is not overwritten
-[00:04:36 INFO]: [SELFTEST] OK: quoted numeric balances parse correctly
-[00:04:36 WARN]: [TimeShop] Skipping invalid balance entry 'not-a-uuid'
-[00:04:36 WARN]: [TimeShop] balances.yml contains 1 invalid balance entry; backing it up to balances.yml.invalid.bak.
-[00:04:36 WARN]: [TimeShop] balances.yml contains invalid entries; keeping the file untouched and blocking balance changes.
-[00:04:36 INFO]: [SELFTEST] OK: partially invalid balances.yml is marked write-blocked
-[00:04:36 INFO]: [SELFTEST] OK: valid balances load alongside invalid entries
-[00:04:36 INFO]: [SELFTEST] OK: partially invalid balances.yml is backed up
-[00:04:36 INFO]: [SELFTEST] OK: partially loaded balances reject changes
-[00:04:36 INFO]: [SELFTEST] OK: partially invalid balances.yml is not overwritten
-[00:04:36 WARN]: [TimeShop] shop.yml could not be parsed; loading an empty shop and backing up the file.
-[00:04:36 INFO]: [SELFTEST] OK: malformed shop.yml is write-blocked with an empty shop
-[00:04:36 INFO]: [SELFTEST] OK: malformed shop.yml is backed up
-[00:04:36 INFO]: [SELFTEST] OK: malformed shop.yml is not overwritten
-[00:04:36 INFO]: [SELFTEST] OK: config has 'updates.enabled'
-[00:04:36 INFO]: [SELFTEST] OK: config has 'updates.url'
-[00:04:36 INFO]: [SELFTEST] OK: config has 'updates.checksum-url'
-[00:04:36 INFO]: [SELFTEST] OK: config has 'updates.sha256'
-[00:04:36 INFO]: [SELFTEST] OK: config has 'updates.allow-http'
-[00:04:36 INFO]: [SELFTEST] OK: config has 'updates.allow-unverified'
-[00:04:36 INFO]: [SELFTEST] OK: version comparison detects a newer release
-[00:04:36 INFO]: [SELFTEST] OK: version comparison treats missing segments as zero
-[00:04:36 INFO]: [SELFTEST] OK: final releases compare newer than prereleases
-[00:04:36 INFO]: [SELFTEST] OK: prerelease identifiers compare correctly
-[00:04:36 INFO]: [SELFTEST] OK: build metadata does not affect version order
-[00:04:36 INFO]: [SELFTEST] OK: SHA-256 helper returns the expected checksum
-[00:04:36 INFO]: [SELFTEST] OK: checksum validation accepts 64 hex characters and rejects placeholders
-[00:04:36 INFO]: [SELFTEST] OK: checksum files with a filename parse correctly
-[00:04:36 INFO]: [SELFTEST] OK: update jar metadata is read from plugin.yml
-[00:04:36 INFO]: [SELFTEST] OK: jars with truncated class headers are rejected
-[00:04:36 INFO]: [SELFTEST] OK: invalid jars are not installed
-[00:04:36 INFO]: [SELFTEST] OK: a newer valid jar is installed
-[00:04:36 INFO]: [SELFTEST] OK: the previous plugin jar is backed up
-[00:04:36 INFO]: [SELFTEST] OK: an equal or older jar is rejected as up to date
-[00:04:36 INFO]: [SELFTEST] SKIP: updates enabled, not calling the live URL
-[00:04:36 INFO]: [SELFTEST] OK: /timeadmin shop add executes
-[00:04:36 INFO]: [SELFTEST] OK: /timeadmin shop add appends a shop entry
-[00:04:36 INFO]: [SELFTEST] OK: shop entry stores price, amount and material
-[00:04:36 INFO]: [SELFTEST] OK: shop entry captures the item display name for editing
-[00:04:36 INFO]: [SELFTEST] OK: shop entry captures item lore for editing
-[00:04:36 INFO]: [SELFTEST] OK: /timeadmin shop add reports the new shop number
-[00:04:36 INFO]: [SELFTEST] OK: /timeadmin shop add adds a second item
-[00:04:36 INFO]: [SELFTEST] OK: second shop entry is appended
-[00:04:36 INFO]: [SELFTEST] OK: second shop entry stores its own price, amount and material
-[00:04:36 INFO]: [SELFTEST] OK: shop reload waits for pending saves and keeps entry ids
-[00:04:36 INFO]: [SELFTEST] OK: shop item display includes base lore and configured price lore
-[00:04:36 INFO]: [SELFTEST] OK: price lore uses the editable shop.price-lore template
-[00:04:36 INFO]: [SELFTEST] OK: shop.yml map format parses without a base64 item
-[00:04:36 INFO]: [SELFTEST] OK: per-item price-lore override is applied
-[00:04:36 INFO]: [SELFTEST] OK: shop.yml persists the added items
-[00:04:36 INFO]: [SELFTEST] OK: persisted shop entry keeps its id, price, amount and item
-[00:04:36 INFO]: [SELFTEST] OK: persisted name remains editable text
-[00:04:36 INFO]: [SELFTEST] OK: persisted second entry keeps its id and values
-[00:04:36 INFO]: [SELFTEST] OK: /timeadmin shop list reports item numbers
-[00:04:36 WARN]: [TimeShop] balances.yml could not be parsed; backing it up to balances.yml.invalid.bak.
-[00:04:36 INFO]: [SELFTEST] OK: shop purchase fails closed when balances are blocked
-[00:04:36 INFO]: [SELFTEST] OK: /timeshop opens the shop GUI
-[00:04:36 INFO]: [SELFTEST] OK: shop GUI size matches configured rows
-[00:04:36 INFO]: [SELFTEST] OK: shop GUI uses the shop inventory holder
-[00:04:36 INFO]: [SELFTEST] OK: shop slots map to entry ids
-[00:04:36 INFO]: [SELFTEST] OK: shop GUI shows the configured offer
-[00:04:36 INFO]: [SELFTEST] OK: shop GUI click is cancelled
-[00:04:36 INFO]: [SELFTEST] OK: shop purchase deducts the price
-[00:04:36 INFO]: [SELFTEST] OK: shop purchase delivers the configured amount
-[00:04:36 INFO]: [SELFTEST] OK: shop purchase sends the purchase message
-[00:04:36 INFO]: [SELFTEST] OK: insufficient shop click is cancelled
-[00:04:36 INFO]: [SELFTEST] OK: insufficient balance blocks the purchase
-[00:04:36 INFO]: [SELFTEST] OK: insufficient balance reports the missing amount
-[00:04:36 INFO]: [SELFTEST] OK: /timeadmin is permission gated
-[00:04:36 INFO]: [SELFTEST] OK: /timeadmin give reports an unknown player
-[00:04:37 INFO]: [SELFTEST] OK: /timeadmin shop remove removes the selected item
-[00:04:37 INFO]: [SELFTEST] OK: /timeadmin shop remove reports the removed number
-[00:04:37 INFO]: [SELFTEST] OK: removing the first entry shifts the second entry and keeps its id
-[00:04:37 INFO]: [SELFTEST] OK: an open shop GUI cannot buy the removed entry
-[00:04:37 INFO]: [SELFTEST] OK: a shifted entry is bought by id at its displayed slot
-[00:04:37 INFO]: [SELFTEST] OK: /timeadmin shop remove removes the remaining added item
-[00:04:37 INFO]: [SELFTEST] OK: /timeadmin shop remove reports the shifted number
-[00:04:37 INFO]: [SELFTEST] PASS
-[00:04:47 INFO]: [38;2;255;255;85mChecking for a TimeShop update...[0m
-[00:04:48 INFO]: [38;2;85;255;85mTimeShop is already up to date ([38;2;255;255;255m1.1.2[38;2;85;255;85m).[0m
-[00:04:55 INFO]: [38;2;85;255;85mTimeShop configuration and shop reloaded.[0m
-[00:04:57 INFO]: [TimeShop] Disabling TimeShop v1.1.2
-[00:04:57 INFO]: [PlaceholderAPI] Disabling PlaceholderAPI v2.12.3
+=== TimeShop 1.1.3 default config run (earning.interval: SECOND) ===
+ - PlaceholderAPI (2.12.3), TimeShop (1.1.3)
+[00:06:55 INFO]: [PlaceholderAPI] Loading server plugin PlaceholderAPI v2.12.3
+[00:06:56 INFO]: [TimeShop] Loading server plugin TimeShop v1.1.3
+[00:07:06 INFO]: [PlaceholderAPI] Enabling PlaceholderAPI v2.12.3
+[00:07:07 INFO]: [PlaceholderAPI] Fetching available expansion information...
+[00:07:07 INFO]: [TimeShop] Enabling TimeShop v1.1.3
+[00:07:07 INFO]: [PlaceholderAPI] Successfully registered internal expansion: timeshop [1.1.3]
+[00:07:07 INFO]: [TimeShop] Registered PlaceholderAPI expansion %timeshop_time%.
+[00:07:07 INFO]: [TimeShop] TimeShop enabled.
+[00:07:09 INFO]: [PlaceholderAPI] Placeholder expansion registration initializing...
+[00:08:18 INFO]: Done (103.204s)! For help, type "help"
+[00:08:19 INFO]: [SELFTEST] Starting TimeShop self-test
+[00:08:19 INFO]: [SELFTEST] OK: command 'timeshop' is registered with an executor
+[00:08:19 INFO]: [SELFTEST] OK: command 'timeadmin' is registered with an executor
+[00:08:19 INFO]: [SELFTEST] OK: timeshop has time and tshop aliases
+[00:08:19 INFO]: [SELFTEST] OK: config has 'currency.name'
+[00:08:19 INFO]: [SELFTEST] OK: config has 'currency.starting-balance'
+[00:08:19 INFO]: [SELFTEST] OK: config has 'currency.decimals'
+[00:08:19 INFO]: [SELFTEST] OK: config has 'currency.format'
+[00:08:19 INFO]: [SELFTEST] OK: config has 'earning.interval'
+[00:08:19 INFO]: [SELFTEST] OK: config has 'earning.per-second'
+[00:08:19 INFO]: [SELFTEST] OK: config has 'earning.per-minute'
+[00:08:19 INFO]: [SELFTEST] OK: config has 'earning.per-hour'
+[00:08:19 INFO]: [SELFTEST] OK: config has 'earning.afk-per-second'
+[00:08:19 INFO]: [SELFTEST] OK: config has 'earning.afk-per-minute'
+[00:08:19 INFO]: [SELFTEST] OK: config has 'earning.afk-per-hour'
+[00:08:19 INFO]: [SELFTEST] OK: config has 'earning.afk-after-seconds'
+[00:08:19 INFO]: [SELFTEST] OK: config has 'shop.rows'
+[00:08:19 INFO]: [SELFTEST] OK: config has 'shop.title'
+[00:08:19 INFO]: [SELFTEST] OK: config has 'shop.price-lore'
+[00:08:19 INFO]: [SELFTEST] OK: message 'shop-purchased' is configured
+[00:08:19 INFO]: [SELFTEST] OK: message 'shop-purchased-dropped' is configured
+[00:08:19 INFO]: [SELFTEST] OK: message 'shop-insufficient' is configured
+[00:08:19 INFO]: [SELFTEST] OK: message 'shop-balances-invalid' is configured
+[00:08:19 INFO]: [SELFTEST] OK: message 'shop-empty' is configured
+[00:08:19 INFO]: [SELFTEST] OK: message 'shop-player-only' is configured
+[00:08:19 INFO]: [SELFTEST] OK: message 'admin-no-permission' is configured
+[00:08:19 INFO]: [SELFTEST] OK: message 'admin-usage' is configured
+[00:08:19 INFO]: [SELFTEST] OK: message 'admin-player-only' is configured
+[00:08:19 INFO]: [SELFTEST] OK: message 'admin-player-not-found' is configured
+[00:08:19 INFO]: [SELFTEST] OK: message 'admin-hold-item' is configured
+[00:08:19 INFO]: [SELFTEST] OK: message 'admin-invalid-price' is configured
+[00:08:19 INFO]: [SELFTEST] OK: message 'admin-invalid-amount' is configured
+[00:08:19 INFO]: [SELFTEST] OK: message 'admin-invalid-currency' is configured
+[00:08:19 INFO]: [SELFTEST] OK: message 'admin-shop-invalid' is configured
+[00:08:19 INFO]: [SELFTEST] OK: message 'admin-balances-invalid' is configured
+[00:08:19 INFO]: [SELFTEST] OK: message 'admin-shop-full' is configured
+[00:08:19 INFO]: [SELFTEST] OK: message 'admin-added' is configured
+[00:08:19 INFO]: [SELFTEST] OK: message 'admin-removed' is configured
+[00:08:19 INFO]: [SELFTEST] OK: message 'admin-not-found' is configured
+[00:08:19 INFO]: [SELFTEST] OK: message 'admin-list-header' is configured
+[00:08:19 INFO]: [SELFTEST] OK: message 'admin-list-line' is configured
+[00:08:19 INFO]: [SELFTEST] OK: message 'admin-list-empty' is configured
+[00:08:19 INFO]: [SELFTEST] OK: message 'admin-give' is configured
+[00:08:19 INFO]: [SELFTEST] OK: message 'admin-take' is configured
+[00:08:19 INFO]: [SELFTEST] OK: message 'admin-give-notify' is configured
+[00:08:19 INFO]: [SELFTEST] OK: message 'admin-take-notify' is configured
+[00:08:19 INFO]: [SELFTEST] OK: message 'admin-reloaded' is configured
+[00:08:19 INFO]: [SELFTEST] OK: message 'update-disabled' is configured
+[00:08:19 INFO]: [SELFTEST] OK: message 'update-no-url' is configured
+[00:08:19 INFO]: [SELFTEST] OK: message 'update-insecure-url' is configured
+[00:08:19 INFO]: [SELFTEST] OK: message 'update-checksum-required' is configured
+[00:08:19 INFO]: [SELFTEST] OK: message 'update-checksum-invalid' is configured
+[00:08:19 INFO]: [SELFTEST] OK: message 'update-in-progress' is configured
+[00:08:19 INFO]: [SELFTEST] OK: message 'update-downloading' is configured
+[00:08:19 INFO]: [SELFTEST] OK: message 'update-failed' is configured
+[00:08:19 INFO]: [SELFTEST] OK: message 'update-invalid-jar' is configured
+[00:08:19 INFO]: [SELFTEST] OK: message 'update-not-jar' is configured
+[00:08:19 INFO]: [SELFTEST] OK: message 'update-up-to-date' is configured
+[00:08:19 INFO]: [SELFTEST] OK: message 'update-installed' is configured
+[00:08:19 INFO]: [SELFTEST] OK: formatBalance uses the configured currency format
+[00:08:19 INFO]: [SELFTEST] OK: formatRaw trims trailing zeros
+[00:08:19 INFO]: [SELFTEST] OK: active player earns the configured interval rate
+[00:08:19 INFO]: [SELFTEST] OK: AFK player earns the configured AFK interval rate
+[00:08:19 INFO]: [SELFTEST] OK: AFK bypass permission keeps the normal rate
+[00:08:19 INFO]: [SELFTEST] OK: addBalance adds currency
+[00:08:19 INFO]: [SELFTEST] OK: removeBalance clamps the balance at zero
+[00:08:19 INFO]: [SELFTEST] OK: PlaceholderAPI expansion 'timeshop' is registered
+[00:08:19 INFO]: [SELFTEST] OK: PAPI %timeshop_time% returns the formatted balance
+[00:08:19 INFO]: [SELFTEST] OK: PAPI %timeshop_time_raw% returns the raw balance
+[00:08:19 INFO]: [SELFTEST] OK: PAPI %timeshop_currency% returns the currency name
+[00:08:19 INFO]: [SELFTEST] OK: currency placeholder works without a player
+[00:08:19 WARN]: [TimeShop] balances.yml could not be parsed; backing it up to balances.yml.invalid.bak.
+[00:08:19 INFO]: [SELFTEST] OK: malformed balances.yml is marked write-blocked
+[00:08:19 INFO]: [SELFTEST] OK: malformed balances.yml is backed up
+[00:08:19 INFO]: [SELFTEST] OK: blocked balances reject additions and removals
+[00:08:19 INFO]: [SELFTEST] OK: blocked balances do not accrue earning
+[00:08:19 INFO]: [SELFTEST] OK: malformed balances.yml is not overwritten
+[00:08:19 INFO]: [SELFTEST] OK: quoted numeric balances parse correctly
+[00:08:19 WARN]: [TimeShop] Skipping invalid balance entry 'not-a-uuid'
+[00:08:19 WARN]: [TimeShop] balances.yml contains 1 invalid balance entry; backing it up to balances.yml.invalid.bak.
+[00:08:19 WARN]: [TimeShop] balances.yml contains invalid entries; keeping the file untouched and blocking balance changes.
+[00:08:19 INFO]: [SELFTEST] OK: partially invalid balances.yml is marked write-blocked
+[00:08:19 INFO]: [SELFTEST] OK: valid balances load alongside invalid entries
+[00:08:19 INFO]: [SELFTEST] OK: partially invalid balances.yml is backed up
+[00:08:19 INFO]: [SELFTEST] OK: partially loaded balances reject changes
+[00:08:19 INFO]: [SELFTEST] OK: partially invalid balances.yml is not overwritten
+[00:08:19 WARN]: [TimeShop] shop.yml could not be parsed; loading an empty shop and backing up the file.
+[00:08:19 INFO]: [SELFTEST] OK: malformed shop.yml is write-blocked with an empty shop
+[00:08:19 INFO]: [SELFTEST] OK: malformed shop.yml is backed up
+[00:08:19 INFO]: [SELFTEST] OK: malformed shop.yml is not overwritten
+[00:08:19 INFO]: [SELFTEST] OK: config has 'updates.enabled'
+[00:08:19 INFO]: [SELFTEST] OK: config has 'updates.url'
+[00:08:19 INFO]: [SELFTEST] OK: config has 'updates.checksum-url'
+[00:08:19 INFO]: [SELFTEST] OK: config has 'updates.sha256'
+[00:08:19 INFO]: [SELFTEST] OK: config has 'updates.allow-http'
+[00:08:19 INFO]: [SELFTEST] OK: config has 'updates.allow-unverified'
+[00:08:19 INFO]: [SELFTEST] OK: version comparison detects a newer release
+[00:08:19 INFO]: [SELFTEST] OK: version comparison treats missing segments as zero
+[00:08:19 INFO]: [SELFTEST] OK: final releases compare newer than prereleases
+[00:08:19 INFO]: [SELFTEST] OK: prerelease identifiers compare correctly
+[00:08:19 INFO]: [SELFTEST] OK: build metadata does not affect version order
+[00:08:19 INFO]: [SELFTEST] OK: SHA-256 helper returns the expected checksum
+[00:08:19 INFO]: [SELFTEST] OK: checksum validation accepts 64 hex characters and rejects placeholders
+[00:08:19 INFO]: [SELFTEST] OK: checksum files with a filename parse correctly
+[00:08:19 INFO]: [SELFTEST] OK: update jar metadata is read from plugin.yml
+[00:08:19 INFO]: [SELFTEST] OK: jars with truncated class headers are rejected
+[00:08:19 INFO]: [SELFTEST] OK: invalid jars are not installed
+[00:08:19 INFO]: [SELFTEST] OK: a newer valid jar is installed
+[00:08:19 INFO]: [SELFTEST] OK: the previous plugin jar is backed up
+[00:08:19 INFO]: [SELFTEST] OK: an equal or older jar is rejected as up to date
+[00:08:19 INFO]: [SELFTEST] SKIP: updates enabled, not calling the live URL
+[00:08:19 INFO]: [SELFTEST] OK: /timeadmin shop add executes
+[00:08:19 INFO]: [SELFTEST] OK: /timeadmin shop add appends a shop entry
+[00:08:19 INFO]: [SELFTEST] OK: shop entry stores price, amount and material
+[00:08:19 INFO]: [SELFTEST] OK: shop entry captures the item display name for editing
+[00:08:19 INFO]: [SELFTEST] OK: shop entry captures item lore for editing
+[00:08:19 INFO]: [SELFTEST] OK: /timeadmin shop add reports the new shop number
+[00:08:19 INFO]: [SELFTEST] OK: /timeadmin shop add adds a second item
+[00:08:19 INFO]: [SELFTEST] OK: second shop entry is appended
+[00:08:19 INFO]: [SELFTEST] OK: second shop entry stores its own price, amount and material
+[00:08:19 INFO]: [SELFTEST] OK: shop reload waits for pending saves and keeps entry ids
+[00:08:19 INFO]: [SELFTEST] OK: shop item display includes base lore and configured price lore
+[00:08:19 INFO]: [SELFTEST] OK: price lore uses the editable shop.price-lore template
+[00:08:19 INFO]: [SELFTEST] OK: shop.yml map format parses without a base64 item
+[00:08:19 INFO]: [SELFTEST] OK: per-item price-lore override is applied
+[00:08:19 INFO]: [SELFTEST] OK: shop.yml persists the added items
+[00:08:19 INFO]: [SELFTEST] OK: persisted shop entry keeps its id, price, amount and item
+[00:08:19 INFO]: [SELFTEST] OK: persisted name remains editable text
+[00:08:19 INFO]: [SELFTEST] OK: persisted second entry keeps its id and values
+[00:08:19 INFO]: [SELFTEST] OK: /timeadmin shop list reports item numbers
+[00:08:19 WARN]: [TimeShop] balances.yml could not be parsed; backing it up to balances.yml.invalid.bak.
+[00:08:19 INFO]: [SELFTEST] OK: shop purchase fails closed when balances are blocked
+[00:08:19 INFO]: [SELFTEST] OK: /timeshop opens the shop GUI
+[00:08:19 INFO]: [SELFTEST] OK: shop GUI size matches configured rows
+[00:08:19 INFO]: [SELFTEST] OK: shop GUI uses the shop inventory holder
+[00:08:19 INFO]: [SELFTEST] OK: shop slots map to entry ids
+[00:08:19 INFO]: [SELFTEST] OK: shop GUI shows the configured offer
+[00:08:19 INFO]: [SELFTEST] OK: shop GUI click is cancelled
+[00:08:19 INFO]: [SELFTEST] OK: shop purchase deducts the price
+[00:08:19 INFO]: [SELFTEST] OK: shop purchase delivers the configured amount
+[00:08:19 INFO]: [SELFTEST] OK: shop purchase sends the purchase message
+[00:08:19 INFO]: [SELFTEST] OK: insufficient shop click is cancelled
+[00:08:19 INFO]: [SELFTEST] OK: insufficient balance blocks the purchase
+[00:08:19 INFO]: [SELFTEST] OK: insufficient balance reports the missing amount
+[00:08:19 INFO]: [SELFTEST] OK: /timeadmin is permission gated
+[00:08:19 INFO]: [SELFTEST] OK: /timeadmin give reports an unknown player
+[00:08:19 INFO]: [SELFTEST] OK: /timeadmin shop remove removes the selected item
+[00:08:19 INFO]: [SELFTEST] OK: /timeadmin shop remove reports the removed number
+[00:08:19 INFO]: [SELFTEST] OK: removing the first entry shifts the second entry and keeps its id
+[00:08:19 INFO]: [SELFTEST] OK: an open shop GUI cannot buy the removed entry
+[00:08:19 INFO]: [SELFTEST] OK: a shifted entry is bought by id at its displayed slot
+[00:08:19 INFO]: [SELFTEST] OK: /timeadmin shop remove removes the remaining added item
+[00:08:19 INFO]: [SELFTEST] OK: /timeadmin shop remove reports the shifted number
+[00:08:19 INFO]: [SELFTEST] PASS
+[00:08:31 INFO]: [38;2;255;255;85mChecking for a TimeShop update...[0m
+[00:08:31 INFO]: [38;2;85;255;85mTimeShop is already up to date ([38;2;255;255;255m1.1.3[38;2;85;255;85m).[0m
+[00:08:39 INFO]: [38;2;85;255;85mTimeShop configuration and shop reloaded.[0m
+[00:08:41 INFO]: [TimeShop] Disabling TimeShop v1.1.3
+[00:08:41 INFO]: [PlaceholderAPI] Disabling PlaceholderAPI v2.12.3
 
-=== TimeShop 1.1.2 alternate config run (earning.interval: MINUTE, per-minute 2.0/0.25) ===
-[00:05:26 INFO]: Done (20.098s)! For help, type "help"
-[00:05:27 INFO]: [SELFTEST] Starting TimeShop self-test
-[00:05:27 INFO]: [SELFTEST] OK: command 'timeshop' is registered with an executor
-[00:05:27 INFO]: [SELFTEST] OK: command 'timeadmin' is registered with an executor
-[00:05:27 INFO]: [SELFTEST] OK: timeshop has time and tshop aliases
-[00:05:27 INFO]: [SELFTEST] OK: config has 'currency.name'
-[00:05:27 INFO]: [SELFTEST] OK: config has 'currency.starting-balance'
-[00:05:27 INFO]: [SELFTEST] OK: config has 'currency.decimals'
-[00:05:27 INFO]: [SELFTEST] OK: config has 'currency.format'
-[00:05:27 INFO]: [SELFTEST] OK: config has 'earning.interval'
-[00:05:27 INFO]: [SELFTEST] OK: config has 'earning.per-second'
-[00:05:27 INFO]: [SELFTEST] OK: config has 'earning.per-minute'
-[00:05:27 INFO]: [SELFTEST] OK: config has 'earning.per-hour'
-[00:05:27 INFO]: [SELFTEST] OK: config has 'earning.afk-per-second'
-[00:05:27 INFO]: [SELFTEST] OK: config has 'earning.afk-per-minute'
-[00:05:27 INFO]: [SELFTEST] OK: config has 'earning.afk-per-hour'
-[00:05:27 INFO]: [SELFTEST] OK: config has 'earning.afk-after-seconds'
-[00:05:27 INFO]: [SELFTEST] OK: config has 'shop.rows'
-[00:05:27 INFO]: [SELFTEST] OK: config has 'shop.title'
-[00:05:27 INFO]: [SELFTEST] OK: config has 'shop.price-lore'
-[00:05:27 INFO]: [SELFTEST] OK: message 'shop-purchased' is configured
-[00:05:27 INFO]: [SELFTEST] OK: message 'shop-purchased-dropped' is configured
-[00:05:27 INFO]: [SELFTEST] OK: message 'shop-insufficient' is configured
-[00:05:27 INFO]: [SELFTEST] OK: message 'shop-balances-invalid' is configured
-[00:05:27 INFO]: [SELFTEST] OK: message 'shop-empty' is configured
-[00:05:27 INFO]: [SELFTEST] OK: message 'shop-player-only' is configured
-[00:05:27 INFO]: [SELFTEST] OK: message 'admin-no-permission' is configured
-[00:05:27 INFO]: [SELFTEST] OK: message 'admin-usage' is configured
-[00:05:27 INFO]: [SELFTEST] OK: message 'admin-player-only' is configured
-[00:05:27 INFO]: [SELFTEST] OK: message 'admin-player-not-found' is configured
-[00:05:27 INFO]: [SELFTEST] OK: message 'admin-hold-item' is configured
-[00:05:27 INFO]: [SELFTEST] OK: message 'admin-invalid-price' is configured
-[00:05:27 INFO]: [SELFTEST] OK: message 'admin-invalid-amount' is configured
-[00:05:27 INFO]: [SELFTEST] OK: message 'admin-invalid-currency' is configured
-[00:05:27 INFO]: [SELFTEST] OK: message 'admin-shop-invalid' is configured
-[00:05:27 INFO]: [SELFTEST] OK: message 'admin-balances-invalid' is configured
-[00:05:27 INFO]: [SELFTEST] OK: message 'admin-shop-full' is configured
-[00:05:27 INFO]: [SELFTEST] OK: message 'admin-added' is configured
-[00:05:27 INFO]: [SELFTEST] OK: message 'admin-removed' is configured
-[00:05:27 INFO]: [SELFTEST] OK: message 'admin-not-found' is configured
-[00:05:27 INFO]: [SELFTEST] OK: message 'admin-list-header' is configured
-[00:05:27 INFO]: [SELFTEST] OK: message 'admin-list-line' is configured
-[00:05:27 INFO]: [SELFTEST] OK: message 'admin-list-empty' is configured
-[00:05:27 INFO]: [SELFTEST] OK: message 'admin-give' is configured
-[00:05:27 INFO]: [SELFTEST] OK: message 'admin-take' is configured
-[00:05:27 INFO]: [SELFTEST] OK: message 'admin-give-notify' is configured
-[00:05:27 INFO]: [SELFTEST] OK: message 'admin-take-notify' is configured
-[00:05:27 INFO]: [SELFTEST] OK: message 'admin-reloaded' is configured
-[00:05:27 INFO]: [SELFTEST] OK: message 'update-disabled' is configured
-[00:05:27 INFO]: [SELFTEST] OK: message 'update-no-url' is configured
-[00:05:27 INFO]: [SELFTEST] OK: message 'update-insecure-url' is configured
-[00:05:27 INFO]: [SELFTEST] OK: message 'update-checksum-required' is configured
-[00:05:27 INFO]: [SELFTEST] OK: message 'update-checksum-invalid' is configured
-[00:05:27 INFO]: [SELFTEST] OK: message 'update-in-progress' is configured
-[00:05:27 INFO]: [SELFTEST] OK: message 'update-downloading' is configured
-[00:05:27 INFO]: [SELFTEST] OK: message 'update-failed' is configured
-[00:05:27 INFO]: [SELFTEST] OK: message 'update-invalid-jar' is configured
-[00:05:27 INFO]: [SELFTEST] OK: message 'update-not-jar' is configured
-[00:05:27 INFO]: [SELFTEST] OK: message 'update-up-to-date' is configured
-[00:05:27 INFO]: [SELFTEST] OK: message 'update-installed' is configured
-[00:05:27 INFO]: [SELFTEST] OK: formatBalance uses the configured currency format
-[00:05:27 INFO]: [SELFTEST] OK: formatRaw trims trailing zeros
-[00:05:27 INFO]: [SELFTEST] OK: active player earns the configured interval rate
-[00:05:27 INFO]: [SELFTEST] OK: AFK player earns the configured AFK interval rate
-[00:05:27 INFO]: [SELFTEST] OK: AFK bypass permission keeps the normal rate
-[00:05:27 INFO]: [SELFTEST] OK: addBalance adds currency
-[00:05:27 INFO]: [SELFTEST] OK: removeBalance clamps the balance at zero
-[00:05:27 INFO]: [SELFTEST] OK: PlaceholderAPI expansion 'timeshop' is registered
-[00:05:27 INFO]: [SELFTEST] OK: PAPI %timeshop_time% returns the formatted balance
-[00:05:27 INFO]: [SELFTEST] OK: PAPI %timeshop_time_raw% returns the raw balance
-[00:05:27 INFO]: [SELFTEST] OK: PAPI %timeshop_currency% returns the currency name
-[00:05:27 INFO]: [SELFTEST] OK: currency placeholder works without a player
-[00:05:27 INFO]: [SELFTEST] OK: malformed balances.yml is marked write-blocked
-[00:05:27 INFO]: [SELFTEST] OK: malformed balances.yml is backed up
-[00:05:27 INFO]: [SELFTEST] OK: blocked balances reject additions and removals
-[00:05:27 INFO]: [SELFTEST] OK: blocked balances do not accrue earning
-[00:05:27 INFO]: [SELFTEST] OK: malformed balances.yml is not overwritten
-[00:05:27 INFO]: [SELFTEST] OK: quoted numeric balances parse correctly
-[00:05:27 INFO]: [SELFTEST] OK: partially invalid balances.yml is marked write-blocked
-[00:05:27 INFO]: [SELFTEST] OK: valid balances load alongside invalid entries
-[00:05:27 INFO]: [SELFTEST] OK: partially invalid balances.yml is backed up
-[00:05:27 INFO]: [SELFTEST] OK: partially loaded balances reject changes
-[00:05:27 INFO]: [SELFTEST] OK: partially invalid balances.yml is not overwritten
-[00:05:27 INFO]: [SELFTEST] OK: malformed shop.yml is write-blocked with an empty shop
-[00:05:27 INFO]: [SELFTEST] OK: malformed shop.yml is backed up
-[00:05:27 INFO]: [SELFTEST] OK: malformed shop.yml is not overwritten
-[00:05:27 INFO]: [SELFTEST] OK: config has 'updates.enabled'
-[00:05:27 INFO]: [SELFTEST] OK: config has 'updates.url'
-[00:05:27 INFO]: [SELFTEST] OK: config has 'updates.checksum-url'
-[00:05:27 INFO]: [SELFTEST] OK: config has 'updates.sha256'
-[00:05:27 INFO]: [SELFTEST] OK: config has 'updates.allow-http'
-[00:05:27 INFO]: [SELFTEST] OK: config has 'updates.allow-unverified'
-[00:05:27 INFO]: [SELFTEST] OK: version comparison detects a newer release
-[00:05:27 INFO]: [SELFTEST] OK: version comparison treats missing segments as zero
-[00:05:27 INFO]: [SELFTEST] OK: final releases compare newer than prereleases
-[00:05:27 INFO]: [SELFTEST] OK: prerelease identifiers compare correctly
-[00:05:27 INFO]: [SELFTEST] OK: build metadata does not affect version order
-[00:05:27 INFO]: [SELFTEST] OK: SHA-256 helper returns the expected checksum
-[00:05:27 INFO]: [SELFTEST] OK: checksum validation accepts 64 hex characters and rejects placeholders
-[00:05:27 INFO]: [SELFTEST] OK: checksum files with a filename parse correctly
-[00:05:27 INFO]: [SELFTEST] OK: update jar metadata is read from plugin.yml
-[00:05:27 INFO]: [SELFTEST] OK: jars with truncated class headers are rejected
-[00:05:27 INFO]: [SELFTEST] OK: invalid jars are not installed
-[00:05:27 INFO]: [SELFTEST] OK: a newer valid jar is installed
-[00:05:27 INFO]: [SELFTEST] OK: the previous plugin jar is backed up
-[00:05:27 INFO]: [SELFTEST] OK: an equal or older jar is rejected as up to date
-[00:05:27 INFO]: [SELFTEST] SKIP: updates enabled, not calling the live URL
-[00:05:27 INFO]: [SELFTEST] OK: /timeadmin shop add executes
-[00:05:27 INFO]: [SELFTEST] OK: /timeadmin shop add appends a shop entry
-[00:05:27 INFO]: [SELFTEST] OK: shop entry stores price, amount and material
-[00:05:27 INFO]: [SELFTEST] OK: shop entry captures the item display name for editing
-[00:05:27 INFO]: [SELFTEST] OK: shop entry captures item lore for editing
-[00:05:27 INFO]: [SELFTEST] OK: /timeadmin shop add reports the new shop number
-[00:05:27 INFO]: [SELFTEST] OK: /timeadmin shop add adds a second item
-[00:05:27 INFO]: [SELFTEST] OK: second shop entry is appended
-[00:05:27 INFO]: [SELFTEST] OK: second shop entry stores its own price, amount and material
-[00:05:27 INFO]: [SELFTEST] OK: shop reload waits for pending saves and keeps entry ids
-[00:05:27 INFO]: [SELFTEST] OK: shop item display includes base lore and configured price lore
-[00:05:27 INFO]: [SELFTEST] OK: price lore uses the editable shop.price-lore template
-[00:05:27 INFO]: [SELFTEST] OK: shop.yml map format parses without a base64 item
-[00:05:27 INFO]: [SELFTEST] OK: per-item price-lore override is applied
-[00:05:27 INFO]: [SELFTEST] OK: shop.yml persists the added items
-[00:05:27 INFO]: [SELFTEST] OK: persisted shop entry keeps its id, price, amount and item
-[00:05:27 INFO]: [SELFTEST] OK: persisted name remains editable text
-[00:05:27 INFO]: [SELFTEST] OK: persisted second entry keeps its id and values
-[00:05:27 INFO]: [SELFTEST] OK: /timeadmin shop list reports item numbers
-[00:05:27 INFO]: [SELFTEST] OK: shop purchase fails closed when balances are blocked
-[00:05:27 INFO]: [SELFTEST] OK: /timeshop opens the shop GUI
-[00:05:27 INFO]: [SELFTEST] OK: shop GUI size matches configured rows
-[00:05:27 INFO]: [SELFTEST] OK: shop GUI uses the shop inventory holder
-[00:05:27 INFO]: [SELFTEST] OK: shop slots map to entry ids
-[00:05:27 INFO]: [SELFTEST] OK: shop GUI shows the configured offer
-[00:05:27 INFO]: [SELFTEST] OK: shop GUI click is cancelled
-[00:05:27 INFO]: [SELFTEST] OK: shop purchase deducts the price
-[00:05:27 INFO]: [SELFTEST] OK: shop purchase delivers the configured amount
-[00:05:27 INFO]: [SELFTEST] OK: shop purchase sends the purchase message
-[00:05:27 INFO]: [SELFTEST] OK: insufficient shop click is cancelled
-[00:05:27 INFO]: [SELFTEST] OK: insufficient balance blocks the purchase
-[00:05:27 INFO]: [SELFTEST] OK: insufficient balance reports the missing amount
-[00:05:27 INFO]: [SELFTEST] OK: /timeadmin is permission gated
-[00:05:27 INFO]: [SELFTEST] OK: /timeadmin give reports an unknown player
-[00:05:27 INFO]: [SELFTEST] OK: /timeadmin shop remove removes the selected item
-[00:05:27 INFO]: [SELFTEST] OK: /timeadmin shop remove reports the removed number
-[00:05:27 INFO]: [SELFTEST] OK: removing the first entry shifts the second entry and keeps its id
-[00:05:27 INFO]: [SELFTEST] OK: an open shop GUI cannot buy the removed entry
-[00:05:27 INFO]: [SELFTEST] OK: a shifted entry is bought by id at its displayed slot
-[00:05:27 INFO]: [SELFTEST] OK: /timeadmin shop remove removes the remaining added item
-[00:05:27 INFO]: [SELFTEST] OK: /timeadmin shop remove reports the shifted number
-[00:05:27 INFO]: [SELFTEST] PASS
-[00:05:47 INFO]: [38;2;85;255;85mTimeShop configuration and shop reloaded.[0m
+=== TimeShop 1.1.3 alternate config run (earning.interval: MINUTE, per-minute 2.0/0.25) ===
+[00:09:11 INFO]: Done (23.696s)! For help, type "help"
+[00:09:13 INFO]: [SELFTEST] Starting TimeShop self-test
+[00:09:13 INFO]: [SELFTEST] OK: command 'timeshop' is registered with an executor
+[00:09:13 INFO]: [SELFTEST] OK: command 'timeadmin' is registered with an executor
+[00:09:13 INFO]: [SELFTEST] OK: timeshop has time and tshop aliases
+[00:09:13 INFO]: [SELFTEST] OK: config has 'currency.name'
+[00:09:13 INFO]: [SELFTEST] OK: config has 'currency.starting-balance'
+[00:09:13 INFO]: [SELFTEST] OK: config has 'currency.decimals'
+[00:09:13 INFO]: [SELFTEST] OK: config has 'currency.format'
+[00:09:13 INFO]: [SELFTEST] OK: config has 'earning.interval'
+[00:09:13 INFO]: [SELFTEST] OK: config has 'earning.per-second'
+[00:09:13 INFO]: [SELFTEST] OK: config has 'earning.per-minute'
+[00:09:13 INFO]: [SELFTEST] OK: config has 'earning.per-hour'
+[00:09:13 INFO]: [SELFTEST] OK: config has 'earning.afk-per-second'
+[00:09:13 INFO]: [SELFTEST] OK: config has 'earning.afk-per-minute'
+[00:09:13 INFO]: [SELFTEST] OK: config has 'earning.afk-per-hour'
+[00:09:13 INFO]: [SELFTEST] OK: config has 'earning.afk-after-seconds'
+[00:09:13 INFO]: [SELFTEST] OK: config has 'shop.rows'
+[00:09:13 INFO]: [SELFTEST] OK: config has 'shop.title'
+[00:09:13 INFO]: [SELFTEST] OK: config has 'shop.price-lore'
+[00:09:13 INFO]: [SELFTEST] OK: message 'shop-purchased' is configured
+[00:09:13 INFO]: [SELFTEST] OK: message 'shop-purchased-dropped' is configured
+[00:09:13 INFO]: [SELFTEST] OK: message 'shop-insufficient' is configured
+[00:09:13 INFO]: [SELFTEST] OK: message 'shop-balances-invalid' is configured
+[00:09:13 INFO]: [SELFTEST] OK: message 'shop-empty' is configured
+[00:09:13 INFO]: [SELFTEST] OK: message 'shop-player-only' is configured
+[00:09:13 INFO]: [SELFTEST] OK: message 'admin-no-permission' is configured
+[00:09:13 INFO]: [SELFTEST] OK: message 'admin-usage' is configured
+[00:09:13 INFO]: [SELFTEST] OK: message 'admin-player-only' is configured
+[00:09:13 INFO]: [SELFTEST] OK: message 'admin-player-not-found' is configured
+[00:09:13 INFO]: [SELFTEST] OK: message 'admin-hold-item' is configured
+[00:09:13 INFO]: [SELFTEST] OK: message 'admin-invalid-price' is configured
+[00:09:13 INFO]: [SELFTEST] OK: message 'admin-invalid-amount' is configured
+[00:09:13 INFO]: [SELFTEST] OK: message 'admin-invalid-currency' is configured
+[00:09:13 INFO]: [SELFTEST] OK: message 'admin-shop-invalid' is configured
+[00:09:13 INFO]: [SELFTEST] OK: message 'admin-balances-invalid' is configured
+[00:09:13 INFO]: [SELFTEST] OK: message 'admin-shop-full' is configured
+[00:09:13 INFO]: [SELFTEST] OK: message 'admin-added' is configured
+[00:09:13 INFO]: [SELFTEST] OK: message 'admin-removed' is configured
+[00:09:13 INFO]: [SELFTEST] OK: message 'admin-not-found' is configured
+[00:09:13 INFO]: [SELFTEST] OK: message 'admin-list-header' is configured
+[00:09:13 INFO]: [SELFTEST] OK: message 'admin-list-line' is configured
+[00:09:13 INFO]: [SELFTEST] OK: message 'admin-list-empty' is configured
+[00:09:13 INFO]: [SELFTEST] OK: message 'admin-give' is configured
+[00:09:13 INFO]: [SELFTEST] OK: message 'admin-take' is configured
+[00:09:13 INFO]: [SELFTEST] OK: message 'admin-give-notify' is configured
+[00:09:13 INFO]: [SELFTEST] OK: message 'admin-take-notify' is configured
+[00:09:13 INFO]: [SELFTEST] OK: message 'admin-reloaded' is configured
+[00:09:13 INFO]: [SELFTEST] OK: message 'update-disabled' is configured
+[00:09:13 INFO]: [SELFTEST] OK: message 'update-no-url' is configured
+[00:09:13 INFO]: [SELFTEST] OK: message 'update-insecure-url' is configured
+[00:09:13 INFO]: [SELFTEST] OK: message 'update-checksum-required' is configured
+[00:09:13 INFO]: [SELFTEST] OK: message 'update-checksum-invalid' is configured
+[00:09:13 INFO]: [SELFTEST] OK: message 'update-in-progress' is configured
+[00:09:13 INFO]: [SELFTEST] OK: message 'update-downloading' is configured
+[00:09:13 INFO]: [SELFTEST] OK: message 'update-failed' is configured
+[00:09:13 INFO]: [SELFTEST] OK: message 'update-invalid-jar' is configured
+[00:09:13 INFO]: [SELFTEST] OK: message 'update-not-jar' is configured
+[00:09:13 INFO]: [SELFTEST] OK: message 'update-up-to-date' is configured
+[00:09:13 INFO]: [SELFTEST] OK: message 'update-installed' is configured
+[00:09:13 INFO]: [SELFTEST] OK: formatBalance uses the configured currency format
+[00:09:13 INFO]: [SELFTEST] OK: formatRaw trims trailing zeros
+[00:09:13 INFO]: [SELFTEST] OK: active player earns the configured interval rate
+[00:09:13 INFO]: [SELFTEST] OK: AFK player earns the configured AFK interval rate
+[00:09:13 INFO]: [SELFTEST] OK: AFK bypass permission keeps the normal rate
+[00:09:13 INFO]: [SELFTEST] OK: addBalance adds currency
+[00:09:13 INFO]: [SELFTEST] OK: removeBalance clamps the balance at zero
+[00:09:13 INFO]: [SELFTEST] OK: PlaceholderAPI expansion 'timeshop' is registered
+[00:09:13 INFO]: [SELFTEST] OK: PAPI %timeshop_time% returns the formatted balance
+[00:09:13 INFO]: [SELFTEST] OK: PAPI %timeshop_time_raw% returns the raw balance
+[00:09:13 INFO]: [SELFTEST] OK: PAPI %timeshop_currency% returns the currency name
+[00:09:13 INFO]: [SELFTEST] OK: currency placeholder works without a player
+[00:09:13 INFO]: [SELFTEST] OK: malformed balances.yml is marked write-blocked
+[00:09:13 INFO]: [SELFTEST] OK: malformed balances.yml is backed up
+[00:09:13 INFO]: [SELFTEST] OK: blocked balances reject additions and removals
+[00:09:13 INFO]: [SELFTEST] OK: blocked balances do not accrue earning
+[00:09:13 INFO]: [SELFTEST] OK: malformed balances.yml is not overwritten
+[00:09:13 INFO]: [SELFTEST] OK: quoted numeric balances parse correctly
+[00:09:13 INFO]: [SELFTEST] OK: partially invalid balances.yml is marked write-blocked
+[00:09:13 INFO]: [SELFTEST] OK: valid balances load alongside invalid entries
+[00:09:13 INFO]: [SELFTEST] OK: partially invalid balances.yml is backed up
+[00:09:13 INFO]: [SELFTEST] OK: partially loaded balances reject changes
+[00:09:13 INFO]: [SELFTEST] OK: partially invalid balances.yml is not overwritten
+[00:09:13 INFO]: [SELFTEST] OK: malformed shop.yml is write-blocked with an empty shop
+[00:09:13 INFO]: [SELFTEST] OK: malformed shop.yml is backed up
+[00:09:13 INFO]: [SELFTEST] OK: malformed shop.yml is not overwritten
+[00:09:13 INFO]: [SELFTEST] OK: config has 'updates.enabled'
+[00:09:13 INFO]: [SELFTEST] OK: config has 'updates.url'
+[00:09:13 INFO]: [SELFTEST] OK: config has 'updates.checksum-url'
+[00:09:13 INFO]: [SELFTEST] OK: config has 'updates.sha256'
+[00:09:13 INFO]: [SELFTEST] OK: config has 'updates.allow-http'
+[00:09:13 INFO]: [SELFTEST] OK: config has 'updates.allow-unverified'
+[00:09:13 INFO]: [SELFTEST] OK: version comparison detects a newer release
+[00:09:13 INFO]: [SELFTEST] OK: version comparison treats missing segments as zero
+[00:09:13 INFO]: [SELFTEST] OK: final releases compare newer than prereleases
+[00:09:13 INFO]: [SELFTEST] OK: prerelease identifiers compare correctly
+[00:09:13 INFO]: [SELFTEST] OK: build metadata does not affect version order
+[00:09:13 INFO]: [SELFTEST] OK: SHA-256 helper returns the expected checksum
+[00:09:13 INFO]: [SELFTEST] OK: checksum validation accepts 64 hex characters and rejects placeholders
+[00:09:13 INFO]: [SELFTEST] OK: checksum files with a filename parse correctly
+[00:09:13 INFO]: [SELFTEST] OK: update jar metadata is read from plugin.yml
+[00:09:13 INFO]: [SELFTEST] OK: jars with truncated class headers are rejected
+[00:09:13 INFO]: [SELFTEST] OK: invalid jars are not installed
+[00:09:13 INFO]: [SELFTEST] OK: a newer valid jar is installed
+[00:09:13 INFO]: [SELFTEST] OK: the previous plugin jar is backed up
+[00:09:13 INFO]: [SELFTEST] OK: an equal or older jar is rejected as up to date
+[00:09:13 INFO]: [SELFTEST] SKIP: updates enabled, not calling the live URL
+[00:09:13 INFO]: [SELFTEST] OK: /timeadmin shop add executes
+[00:09:13 INFO]: [SELFTEST] OK: /timeadmin shop add appends a shop entry
+[00:09:13 INFO]: [SELFTEST] OK: shop entry stores price, amount and material
+[00:09:13 INFO]: [SELFTEST] OK: shop entry captures the item display name for editing
+[00:09:13 INFO]: [SELFTEST] OK: shop entry captures item lore for editing
+[00:09:13 INFO]: [SELFTEST] OK: /timeadmin shop add reports the new shop number
+[00:09:13 INFO]: [SELFTEST] OK: /timeadmin shop add adds a second item
+[00:09:13 INFO]: [SELFTEST] OK: second shop entry is appended
+[00:09:13 INFO]: [SELFTEST] OK: second shop entry stores its own price, amount and material
+[00:09:13 INFO]: [SELFTEST] OK: shop reload waits for pending saves and keeps entry ids
+[00:09:13 INFO]: [SELFTEST] OK: shop item display includes base lore and configured price lore
+[00:09:13 INFO]: [SELFTEST] OK: price lore uses the editable shop.price-lore template
+[00:09:13 INFO]: [SELFTEST] OK: shop.yml map format parses without a base64 item
+[00:09:13 INFO]: [SELFTEST] OK: per-item price-lore override is applied
+[00:09:13 INFO]: [SELFTEST] OK: shop.yml persists the added items
+[00:09:13 INFO]: [SELFTEST] OK: persisted shop entry keeps its id, price, amount and item
+[00:09:13 INFO]: [SELFTEST] OK: persisted name remains editable text
+[00:09:13 INFO]: [SELFTEST] OK: persisted second entry keeps its id and values
+[00:09:13 INFO]: [SELFTEST] OK: /timeadmin shop list reports item numbers
+[00:09:13 INFO]: [SELFTEST] OK: shop purchase fails closed when balances are blocked
+[00:09:13 INFO]: [SELFTEST] OK: /timeshop opens the shop GUI
+[00:09:13 INFO]: [SELFTEST] OK: shop GUI size matches configured rows
+[00:09:13 INFO]: [SELFTEST] OK: shop GUI uses the shop inventory holder
+[00:09:13 INFO]: [SELFTEST] OK: shop slots map to entry ids
+[00:09:13 INFO]: [SELFTEST] OK: shop GUI shows the configured offer
+[00:09:13 INFO]: [SELFTEST] OK: shop GUI click is cancelled
+[00:09:13 INFO]: [SELFTEST] OK: shop purchase deducts the price
+[00:09:13 INFO]: [SELFTEST] OK: shop purchase delivers the configured amount
+[00:09:13 INFO]: [SELFTEST] OK: shop purchase sends the purchase message
+[00:09:13 INFO]: [SELFTEST] OK: insufficient shop click is cancelled
+[00:09:13 INFO]: [SELFTEST] OK: insufficient balance blocks the purchase
+[00:09:13 INFO]: [SELFTEST] OK: insufficient balance reports the missing amount
+[00:09:13 INFO]: [SELFTEST] OK: /timeadmin is permission gated
+[00:09:13 INFO]: [SELFTEST] OK: /timeadmin give reports an unknown player
+[00:09:13 INFO]: [SELFTEST] OK: /timeadmin shop remove removes the selected item
+[00:09:13 INFO]: [SELFTEST] OK: /timeadmin shop remove reports the removed number
+[00:09:13 INFO]: [SELFTEST] OK: removing the first entry shifts the second entry and keeps its id
+[00:09:13 INFO]: [SELFTEST] OK: an open shop GUI cannot buy the removed entry
+[00:09:13 INFO]: [SELFTEST] OK: a shifted entry is bought by id at its displayed slot
+[00:09:13 INFO]: [SELFTEST] OK: /timeadmin shop remove removes the remaining added item
+[00:09:13 INFO]: [SELFTEST] OK: /timeadmin shop remove reports the shifted number
+[00:09:13 INFO]: [SELFTEST] PASS
+[00:09:33 INFO]: [38;2;85;255;85mTimeShop configuration and shop reloaded.[0m

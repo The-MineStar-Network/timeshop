@@ -162,9 +162,8 @@ public final class UpdateManager {
                 .connectTimeout(Duration.ofSeconds(10))
                 .followRedirects(HttpClient.Redirect.NORMAL)
                 .build();
-        HttpRequest request = HttpRequest.newBuilder(uri)
+        HttpRequest request = requestBuilder(uri)
                 .timeout(Duration.ofSeconds(30))
-                .header("User-Agent", "TimeShop-Updater")
                 .GET()
                 .build();
 
@@ -255,9 +254,8 @@ public final class UpdateManager {
                 .connectTimeout(Duration.ofSeconds(10))
                 .followRedirects(HttpClient.Redirect.NORMAL)
                 .build();
-        HttpRequest request = HttpRequest.newBuilder(uri)
+        HttpRequest request = requestBuilder(uri)
                 .timeout(Duration.ofSeconds(15))
-                .header("User-Agent", "TimeShop-Updater")
                 .GET()
                 .build();
         try {
@@ -534,6 +532,16 @@ public final class UpdateManager {
             input.close();
         } catch (IOException ignored) {
         }
+    }
+
+    private static HttpRequest.Builder requestBuilder(URI uri) {
+        HttpRequest.Builder builder = HttpRequest.newBuilder(uri)
+                .header("User-Agent", "TimeShop-Updater");
+        String host = uri.getHost();
+        if (host != null && host.equalsIgnoreCase("api.github.com")) {
+            builder.header("Accept", "application/vnd.github.raw");
+        }
+        return builder;
     }
 
     private Path currentJarPath() {
