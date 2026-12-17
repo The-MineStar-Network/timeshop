@@ -3,6 +3,8 @@
 A Paper plugin that adds a configurable **Time** currency, passive earning with
 AFK support, a chest-GUI shop, admin commands, and a PlaceholderAPI expansion.
 
+Repository: https://github.com/RobIsACoder/timeshhop
+
 ## Requirements
 
 - Paper 26.3 (built against `paper-api 26.3.build.244-stable`)
@@ -111,14 +113,15 @@ and replaces the running plugin file. Restart the server afterward.
 ```yaml
 updates:
   enabled: true
-  url: "https://github.com/OWNER/REPO/releases/latest/download/TimeShop.jar"
-  sha256: "PUT_THE_RELEASE_SHA256_HERE"
+  url: "https://raw.githubusercontent.com/RobIsACoder/timeshhop/main/TimeShop.jar"
+  sha256: "780929e6d5cafa06a747c604f0c04f587a36d101191e000a374b13e2fc303231"
   allow-http: false
   allow-unverified: false
 ```
 
-- GitHub release asset URLs work, including the `/releases/latest/download/`
-  form when the asset keeps a fixed name.
+- Other direct jar URLs and GitHub release asset URLs work as well.
+- The repository also publishes `TimeShop.jar.sha256`; use that value when the
+  jar is replaced.
 - HTTPS is required unless `allow-http: true`.
 - A checksum is required unless `allow-unverified: true`.
 - The download is written to a temporary `.tmp` file beside the running plugin
