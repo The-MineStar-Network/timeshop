@@ -96,9 +96,11 @@ public final class UpdateManager {
             return;
         }
         String rawChecksum = plugin.getConfig().getString("updates.sha256", "");
+        String checksumUrl = plugin.getConfig().getString("updates.checksum-url", "");
         boolean allowUnverified = plugin.getConfig().getBoolean("updates.allow-unverified", false);
         boolean checksumMissing = rawChecksum == null || rawChecksum.isBlank();
-        if (checksumMissing && !allowUnverified) {
+        boolean checksumUrlMissing = checksumUrl == null || checksumUrl.isBlank();
+        if (checksumMissing && checksumUrlMissing && !allowUnverified) {
             sender.sendMessage(plugin.message("update-checksum-required"));
             return;
         }
@@ -117,7 +119,7 @@ public final class UpdateManager {
         plugin.getServer().getScheduler().runTaskAsynchronously(plugin, () -> {
             UpdateResult result;
             try {
-                result = performUpdate(url.trim(), checksum, allowHttp);
+                result = performUpdate(url.trim(), checksum, checksumUrl == null ? "" : checksumUrl.trim(), allowHttp);
             } catch (Throwable throwable) {
                 plugin.getLogger().log(Level.WARNING, "TimeShop update failed", throwable);
                 result = UpdateResult.of("update-failed", "error", String.valueOf(throwable));
@@ -135,7 +137,16 @@ public final class UpdateManager {
         });
     }
 
-    private UpdateResult performUpdate(String urlText, String expectedChecksum, boolean allowHttp) {
+    private UpdateResult performUpdate(String urlText, String expectedChecksum,
+                                       String checksumUrl, boolean allowHttp) {
+        String checksum = expectedChecksum;
+        if (checksum.isEmpty() && !checksumUrl.isEmpty()) {
+            checksum = fetchChecksum(checksumUrl, allowHttp);
+            if (checksum.isEmpty()) {
+                return UpdateResult.of("update-failed", "error",
+                        "Could not fetch a valid SHA-256 checksum.");
+            }
+        }
         URI uri;
         try {
             uri = URI.create(urlText);
@@ -201,9 +212,9 @@ public final class UpdateManager {
         if (bytes.length == 0) {
             return UpdateResult.of("update-failed", "error", "The downloaded jar was empty.");
         }
-        if (!expectedChecksum.isEmpty()) {
+        if (!checksum.isEmpty()) {
             String actual = normalizeSha256(sha256Hex(bytes));
-            if (!actual.equals(expectedChecksum)) {
+            if (!actual.equals(checksum)) {
                 return UpdateResult.of("update-failed", "error", "SHA-256 checksum did not match.");
             }
         }
@@ -226,6 +237,46 @@ public final class UpdateManager {
                 } catch (IOException ignored) {
                 }
             }
+        }
+    }
+
+    private String fetchChecksum(String urlText, boolean allowHttp) {
+        URI uri;
+        try {
+            uri = URI.create(urlText);
+        } catch (IllegalArgumentException exception) {
+            return "";
+        }
+        String scheme = uri.getScheme() == null ? "" : uri.getScheme().toLowerCase(Locale.ROOT);
+        if (!scheme.equals("https") && !(allowHttp && scheme.equals("http"))) {
+            return "";
+        }
+        HttpClient client = HttpClient.newBuilder()
+                .connectTimeout(Duration.ofSeconds(10))
+                .followRedirects(HttpClient.Redirect.NORMAL)
+                .build();
+        HttpRequest request = HttpRequest.newBuilder(uri)
+                .timeout(Duration.ofSeconds(15))
+                .header("User-Agent", "TimeShop-Updater")
+                .GET()
+                .build();
+        try {
+            HttpResponse<InputStream> response = client.send(request,
+                    HttpResponse.BodyHandlers.ofInputStream());
+            if (response.statusCode() != 200) {
+                closeQuietly(response.body());
+                return "";
+            }
+            byte[] bytes;
+            try (InputStream input = response.body()) {
+                bytes = input.readNBytes(4097);
+            }
+            if (bytes.length == 0 || bytes.length > 4096) {
+                return "";
+            }
+            return parseChecksumText(new String(bytes, StandardCharsets.UTF_8));
+        } catch (Exception exception) {
+            return "";
         }
     }
 
@@ -373,6 +424,24 @@ public final class UpdateManager {
         }
         String cleaned = value.replaceAll("[\\s:_-]", "");
         return cleaned.matches("[0-9a-fA-F]{64}") ? cleaned.toLowerCase(Locale.ROOT) : "";
+    }
+
+    static String parseChecksumText(String text) {
+        if (text == null) {
+            return "";
+        }
+        for (String line : text.split("\\R")) {
+            String trimmed = line.trim();
+            if (trimmed.isEmpty()) {
+                continue;
+            }
+            String token = trimmed.split("\\s+")[0];
+            String checksum = normalizeSha256(token);
+            if (!checksum.isEmpty()) {
+                return checksum;
+            }
+        }
+        return "";
     }
 
     private static String coreVersion(String value) {

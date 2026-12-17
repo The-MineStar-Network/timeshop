@@ -42,10 +42,13 @@ shop:
 
 updates:
   # Allows /timeadmin update to download a newer jar from a direct URL.
-  enabled: false
+  enabled: true
   # Direct jar URL. GitHub release asset URLs work, including /releases/latest/download/...
-  url: ""
+  url: "https://raw.githubusercontent.com/RobIsACoder/timeshop/main/TimeShop.jar"
+  # Checksum file URL used when sha256 is blank. First 64-hex token is read.
+  checksum-url: "https://raw.githubusercontent.com/RobIsACoder/timeshop/main/TimeShop.jar.sha256"
   # SHA-256 checksum of the target jar. Required unless allow-unverified is true.
+  # Leave blank to use checksum-url.
   sha256: ""
   # Allow plain HTTP URLs. Use only on trusted networks.
   allow-http: false

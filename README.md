@@ -13,7 +13,7 @@ Repository: https://github.com/RobIsACoder/timeshop
 
 ## Install
 
-1. Put `TimeShop-1.1.0.jar` in the server's `plugins/` folder.
+1. Put `TimeShop-1.1.1.jar` in the server's `plugins/` folder.
 2. Start the server. `plugins/TimeShop/config.yml`, `shop.yml` and `balances.yml`
    are created as needed.
 3. Optional: install PlaceholderAPI and restart to register the `timeshop`
@@ -114,21 +114,24 @@ and replaces the running plugin file. Restart the server afterward.
 updates:
   enabled: true
   url: "https://raw.githubusercontent.com/RobIsACoder/timeshop/main/TimeShop.jar"
-  sha256: "780929e6d5cafa06a747c604f0c04f587a36d101191e000a374b13e2fc303231"
+  checksum-url: "https://raw.githubusercontent.com/RobIsACoder/timeshop/main/TimeShop.jar.sha256"
+  sha256: ""
   allow-http: false
   allow-unverified: false
 ```
 
 - Other direct jar URLs and GitHub release asset URLs work as well.
-- The repository also publishes `TimeShop.jar.sha256`; use that value when the
-  jar is replaced.
+- `checksum-url` is used when `sha256` is blank. It reads the first 64-hex token
+  from the checksum file, so replacing the jar only requires updating
+  `TimeShop.jar.sha256`.
 - HTTPS is required unless `allow-http: true`.
 - A checksum is required unless `allow-unverified: true`.
 - The download is written to a temporary `.tmp` file beside the running plugin
   jar, validated, then moved into place. The previous jar is copied to
   `plugins/TimeShop/backups/`. Temporary files are deleted on failure.
-- Updates are disabled by default. The first build with the updater must be
-  installed manually because older builds do not have `/timeadmin update`.
+- Updates and the repository URL are prefilled in this build. The first build
+  with the updater must be installed manually because older builds do not have
+  `/timeadmin update`.
 
 ## PlaceholderAPI
 
@@ -164,8 +167,8 @@ Colors use `&` codes or `&#rrggbb` hex colors.
 
 - Built with JDK 25 targeting Java 21 against Paper API `26.3.build.244-stable`.
 - Loaded on Paper 26.3 build 244 with PlaceholderAPI 2.12.3; `/plugins` listed
-  `TimeShop 1.1.0`, and the `timeshop` expansion registered successfully.
-- `timeadmin selftest` printed `[SELFTEST] PASS` with 144 checks: config keys and
+  `TimeShop 1.1.1`, and the `timeshop` expansion registered successfully.
+- `timeadmin selftest` printed `[SELFTEST] PASS` with 145 checks: config keys and
   messages, per-second and AFK earning rates, AFK bypass, balance add/remove and
   zero clamp, formatting, PlaceholderAPI placeholders, shop add/list/remove,
   editable name/lore and global or per-item price lore, shop.yml persistence,
@@ -190,7 +193,7 @@ JAVA_HOME=/home/hraspberrypi/tools/jdk-25.0.5+8 \
 /home/hraspberrypi/antciv-build/maven/bin/mvn -DskipTests clean package
 ```
 
-The jar is written to `target/TimeShop-1.1.0.jar`.
+The jar is written to `target/TimeShop-1.1.1.jar`.
 
 ## Source layout
 

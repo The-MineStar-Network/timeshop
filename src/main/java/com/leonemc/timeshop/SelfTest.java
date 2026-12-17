@@ -272,6 +272,8 @@ final class SelfTest {
                 "config has 'updates.enabled'");
         check(failures, sender, plugin.getConfig().isString("updates.url"),
                 "config has 'updates.url'");
+        check(failures, sender, plugin.getConfig().isString("updates.checksum-url"),
+                "config has 'updates.checksum-url'");
         check(failures, sender, plugin.getConfig().isString("updates.sha256"),
                 "config has 'updates.sha256'");
         check(failures, sender, plugin.getConfig().isBoolean("updates.allow-http"),
@@ -298,6 +300,10 @@ final class SelfTest {
                 UpdateManager.normalizeSha256(validSha).equals(validSha.toLowerCase(Locale.ROOT))
                         && UpdateManager.normalizeSha256("PUT_THE_RELEASE_SHA256_HERE").isEmpty(),
                 "checksum validation accepts 64 hex characters and rejects placeholders");
+        check(failures, sender,
+                UpdateManager.parseChecksumText(validSha + "  TimeShop.jar\n")
+                        .equals(validSha.toLowerCase(Locale.ROOT)),
+                "checksum files with a filename parse correctly");
 
         File dataFolder = plugin.getDataFolder();
         Path goodJar = new File(dataFolder, "update-selftest-good.jar").toPath();
