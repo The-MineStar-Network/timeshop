@@ -13,7 +13,7 @@ Repository: https://github.com/RobIsACoder/timeshop
 
 ## Install
 
-1. Put `TimeShop-1.1.1.jar` in the server's `plugins/` folder.
+1. Put `TimeShop-1.1.2.jar` in the server's `plugins/` folder.
 2. Start the server. `plugins/TimeShop/config.yml`, `shop.yml` and `balances.yml`
    are created as needed.
 3. Optional: install PlaceholderAPI and restart to register the `timeshop`
@@ -113,8 +113,8 @@ and replaces the running plugin file. Restart the server afterward.
 ```yaml
 updates:
   enabled: true
-  url: "https://raw.githubusercontent.com/RobIsACoder/timeshop/main/TimeShop.jar"
-  checksum-url: "https://raw.githubusercontent.com/RobIsACoder/timeshop/main/TimeShop.jar.sha256"
+  url: "https://github.com/RobIsACoder/timeshop/raw/refs/heads/main/TimeShop.jar"
+  checksum-url: "https://github.com/RobIsACoder/timeshop/raw/refs/heads/main/TimeShop.jar.sha256"
   sha256: ""
   allow-http: false
   allow-unverified: false
@@ -167,7 +167,7 @@ Colors use `&` codes or `&#rrggbb` hex colors.
 
 - Built with JDK 25 targeting Java 21 against Paper API `26.3.build.244-stable`.
 - Loaded on Paper 26.3 build 244 with PlaceholderAPI 2.12.3; `/plugins` listed
-  `TimeShop 1.1.1`, and the `timeshop` expansion registered successfully.
+  `TimeShop 1.1.2`, and the `timeshop` expansion registered successfully.
 - `timeadmin selftest` printed `[SELFTEST] PASS` with 145 checks: config keys and
   messages, per-second and AFK earning rates, AFK bypass, balance add/remove and
   zero clamp, formatting, PlaceholderAPI placeholders, shop add/list/remove,
@@ -193,7 +193,7 @@ JAVA_HOME=/home/hraspberrypi/tools/jdk-25.0.5+8 \
 /home/hraspberrypi/antciv-build/maven/bin/mvn -DskipTests clean package
 ```
 
-The jar is written to `target/TimeShop-1.1.1.jar`.
+The jar is written to `target/TimeShop-1.1.2.jar`.
 
 ## Source layout
 
