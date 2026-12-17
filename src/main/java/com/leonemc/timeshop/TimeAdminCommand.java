@@ -135,6 +135,39 @@ public final class TimeAdminCommand implements CommandExecutor, TabCompleter {
                 sender.sendMessage(plugin.message("admin-removed", "number", number));
                 return true;
             }
+            case "stock" -> {
+                if (args.length != 4) {
+                    sender.sendMessage(plugin.message("admin-usage"));
+                    return true;
+                }
+                if (plugin.getShopManager().isWriteBlocked()) {
+                    sender.sendMessage(plugin.message("admin-shop-invalid"));
+                    return true;
+                }
+                int number;
+                int stock;
+                try {
+                    number = Integer.parseInt(args[2]);
+                    stock = Integer.parseInt(args[3]);
+                } catch (NumberFormatException exception) {
+                    sender.sendMessage(plugin.message("admin-invalid-stock"));
+                    return true;
+                }
+                if (stock < -1) {
+                    sender.sendMessage(plugin.message("admin-invalid-stock"));
+                    return true;
+                }
+                if (!plugin.getShopManager().setStock(number, stock)) {
+                    sender.sendMessage(plugin.message("admin-not-found", "number", args[2]));
+                    return true;
+                }
+                sender.sendMessage(plugin.message("admin-stock-set",
+                        "number", number,
+                        "stock", stock < 0
+                                ? plugin.getConfig().getString("shop.unlimited-stock-text", "Unlimited")
+                                : Integer.toString(stock)));
+                return true;
+            }
             case "list" -> {
                 if (args.length != 2) {
                     sender.sendMessage(plugin.message("admin-usage"));
@@ -245,7 +278,8 @@ public final class TimeAdminCommand implements CommandExecutor, TabCompleter {
                 for (String option : List.of("10", "100", "1000")) {
                     addIfMatches(options, option, prefix);
                 }
-            } else if (args[0].equalsIgnoreCase("shop") && args[1].equalsIgnoreCase("remove")) {
+            } else if (args[0].equalsIgnoreCase("shop")
+                    && (args[1].equalsIgnoreCase("remove") || args[1].equalsIgnoreCase("stock"))) {
                 int count = plugin.getShopManager().entries().size();
                 for (int i = 1; i <= count; i++) {
                     addIfMatches(options, Integer.toString(i), prefix);
@@ -255,10 +289,15 @@ public final class TimeAdminCommand implements CommandExecutor, TabCompleter {
                     addIfMatches(options, option, prefix);
                 }
             }
-        } else if (args.length == 4
-                && args[0].equalsIgnoreCase("shop") && args[1].equalsIgnoreCase("add")) {
-            for (String option : List.of("1", "16", "64")) {
-                addIfMatches(options, option, prefix);
+        } else if (args.length == 4 && args[0].equalsIgnoreCase("shop")) {
+            if (args[1].equalsIgnoreCase("add")) {
+                for (String option : List.of("1", "16", "64")) {
+                    addIfMatches(options, option, prefix);
+                }
+            } else if (args[1].equalsIgnoreCase("stock")) {
+                for (String option : List.of("-1", "0", "1", "10", "64")) {
+                    addIfMatches(options, option, prefix);
+                }
             }
         }
         return options;

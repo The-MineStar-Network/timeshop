@@ -6,6 +6,7 @@ import java.nio.file.AtomicMoveNotSupportedException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
@@ -34,6 +35,8 @@ public final class ShopManager {
         SUCCESS,
         INSUFFICIENT,
         BLOCKED,
+        OUT_OF_STOCK,
+        UNAVAILABLE,
         INVALID
     }
 
@@ -42,12 +45,17 @@ public final class ShopManager {
         public final double balance;
         public final int dropped;
         public final double needed;
+        public final double pricePaid;
+        public final int stockAfter;
 
-        PurchaseResult(PurchaseStatus status, double balance, int dropped, double needed) {
+        PurchaseResult(PurchaseStatus status, double balance, int dropped, double needed,
+                       double pricePaid, int stockAfter) {
             this.status = status;
             this.balance = balance;
             this.dropped = dropped;
             this.needed = needed;
+            this.pricePaid = pricePaid;
+            this.stockAfter = stockAfter;
         }
     }
 
@@ -162,6 +170,24 @@ public final class ShopManager {
         return true;
     }
 
+    public boolean setStock(int number, int stock) {
+        if (readOnlyDueToInvalidFile || stock < -1 || number < 1 || number > entries.size()) {
+            return false;
+        }
+        entries.set(number - 1, entries.get(number - 1).withStock(stock));
+        saveAsync();
+        return true;
+    }
+
+    int addEntry(ShopEntry entry) {
+        if (readOnlyDueToInvalidFile || entry == null || entries.size() >= capacity()) {
+            return -1;
+        }
+        entries.add(entry);
+        saveAsync();
+        return entries.size();
+    }
+
     public int indexOf(UUID entryId) {
         if (entryId == null) {
             return -1;
@@ -187,11 +213,17 @@ public final class ShopManager {
                 Text.parse(plugin.applyPlaceholders(rawTitle, placeholders)));
         holder.setInventory(inventory);
 
+        Instant now = Instant.now();
         Map<Integer, UUID> slotToEntryId = new HashMap<>();
-        for (int i = 0; i < entries.size() && i < size; i++) {
+        int slot = 0;
+        for (int i = 0; i < entries.size() && slot < size; i++) {
             ShopEntry entry = entries.get(i);
-            inventory.setItem(i, entry.displayItem(plugin, i + 1));
-            slotToEntryId.put(i, entry.id);
+            if (!entry.isAvailable(now)) {
+                continue;
+            }
+            inventory.setItem(slot, entry.displayItem(plugin, i + 1, now));
+            slotToEntryId.put(slot, entry.id);
+            slot++;
         }
         holder.setSlotToEntryIds(slotToEntryId);
         player.openInventory(inventory);
@@ -203,21 +235,35 @@ public final class ShopManager {
     }
 
     PurchaseResult purchase(Player player, int index, TimeManager timeManager) {
+        Instant now = Instant.now();
         if (index < 0 || index >= entries.size()) {
-            return new PurchaseResult(PurchaseStatus.INVALID, 0.0, 0, 0.0);
-        }
-        if (timeManager.isWriteBlocked()) {
-            return new PurchaseResult(PurchaseStatus.BLOCKED,
-                    timeManager.getBalance(player.getUniqueId()), 0, 0.0);
+            return new PurchaseResult(PurchaseStatus.INVALID, 0.0, 0, 0.0, 0.0, 0);
         }
         ShopEntry entry = entries.get(index);
         double balance = timeManager.getBalance(player.getUniqueId());
-        if (balance + 1e-9 < entry.price) {
-            double needed = Math.max(0.0, plugin.roundCurrency(entry.price - balance));
-            return new PurchaseResult(PurchaseStatus.INSUFFICIENT, balance, 0, needed);
+        if (!entry.isAvailable(now)) {
+            return new PurchaseResult(PurchaseStatus.UNAVAILABLE, balance, 0, 0.0, 0.0, entry.stock);
+        }
+        if (entry.soldOut()) {
+            return new PurchaseResult(PurchaseStatus.OUT_OF_STOCK, balance, 0, 0.0, 0.0, entry.stock);
+        }
+        if (timeManager.isWriteBlocked()) {
+            return new PurchaseResult(PurchaseStatus.BLOCKED,
+                    balance, 0, 0.0, 0.0, entry.stock);
+        }
+        double price = entry.effectivePrice(now);
+        if (balance + 1e-9 < price) {
+            double needed = Math.max(0.0, plugin.roundCurrency(price - balance));
+            return new PurchaseResult(PurchaseStatus.INSUFFICIENT, balance, 0, needed, price, entry.stock);
         }
 
-        double after = timeManager.removeBalance(player.getUniqueId(), entry.price);
+        double after = timeManager.removeBalance(player.getUniqueId(), price);
+        int stockAfter = entry.stock;
+        if (entry.stock >= 0) {
+            stockAfter = entry.stock - entry.amount;
+            entries.set(index, entry.withStock(stockAfter));
+            saveAsync();
+        }
         List<ItemStack> deliveries = entry.deliveries();
         Map<Integer, ItemStack> leftover = player.getInventory()
                 .addItem(deliveries.toArray(new ItemStack[0]));
@@ -229,7 +275,20 @@ public final class ShopManager {
             dropped += stack.getAmount();
             player.getWorld().dropItemNaturally(player.getLocation(), stack);
         }
-        return new PurchaseResult(PurchaseStatus.SUCCESS, after, dropped, 0.0);
+        for (String rawCommand : entry.renderedBuyCommands(plugin, player, index + 1,
+                price, after, stockAfter)) {
+            String command = rawCommand.startsWith("/") ? rawCommand.substring(1) : rawCommand;
+            if (command.isBlank()) {
+                continue;
+            }
+            try {
+                Bukkit.dispatchCommand(Bukkit.getConsoleSender(), command);
+            } catch (Throwable throwable) {
+                plugin.getLogger().warning("Buy command failed for item #" + (index + 1)
+                        + ": " + throwable.getMessage());
+            }
+        }
+        return new PurchaseResult(PurchaseStatus.SUCCESS, after, dropped, 0.0, price, stockAfter);
     }
 
     void saveAsync() {
@@ -318,7 +377,9 @@ public final class ShopManager {
                 plugin.getLogger().warning("Shop entry #" + number + " duplicates id " + entry.id
                         + "; assigning " + replacement);
                 entry = new ShopEntry(replacement, entry.baseItem, entry.price, entry.amount,
-                        entry.nameOverride, entry.loreOverride, entry.priceLoreOverride);
+                        entry.nameOverride, entry.loreOverride, entry.priceLoreOverride,
+                        entry.stock, entry.salePrice, entry.saleStart, entry.saleEnd,
+                        entry.availableStart, entry.availableEnd, entry.buyCommands);
                 seenIds.add(replacement);
             }
             loaded.add(entry);

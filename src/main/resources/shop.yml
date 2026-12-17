@@ -7,10 +7,21 @@
 #   material: readable material name, used as a fallback if item is absent
 #   price: cost in Time
 #   amount: quantity delivered per purchase (1-64)
+#   stock: -1 for unlimited, or remaining item units (0 means sold out)
 #   name: optional display name override, supports & colors and placeholders
 #   lore: optional list of base lore lines, replaces the base item lore
 #   price-lore: optional list overriding shop.price-lore for this item
+#   sale-price: optional discounted price
+#   sale-start / sale-end: optional sale window
+#   available-start / available-end: optional availability window
+#   buy-commands: optional console commands run after a successful purchase
 #
 # Placeholders for name, lore and price-lore:
-#   %price% %amount% %number% %item% %time_name%
+#   %price% %base_price% %sale_price% %sale% %sale_ends%
+#   %available_until% %stock% %sold_out% %amount% %number% %item% %time_name%
+#
+# Time values accept ISO-8601 (for example 2026-12-20T18:00:00Z) or the
+# shop.time-format pattern in shop.time-zone.
+# Buy command placeholders: %player% %uuid% %world% %item% %amount% %price%
+#   %base_price% %balance% %number% %stock% %time_name%
 items: []

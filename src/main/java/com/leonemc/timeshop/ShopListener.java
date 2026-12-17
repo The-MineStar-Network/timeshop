@@ -53,23 +53,28 @@ public final class ShopListener implements Listener {
                     player.sendMessage(plugin.message("shop-purchased-dropped",
                             "amount", entry.amount,
                             "item", entry.itemName(plugin, number),
-                            "price", plugin.formatBalance(entry.price),
+                            "price", plugin.formatBalance(result.pricePaid),
+                            "base_price", plugin.formatBalance(entry.price),
                             "balance", plugin.formatBalance(result.balance),
                             "dropped", result.dropped));
                 } else {
                     player.sendMessage(plugin.message("shop-purchased",
                             "amount", entry.amount,
                             "item", entry.itemName(plugin, number),
-                            "price", plugin.formatBalance(entry.price),
+                            "price", plugin.formatBalance(result.pricePaid),
+                            "base_price", plugin.formatBalance(entry.price),
                             "balance", plugin.formatBalance(result.balance)));
                 }
             }
             case INSUFFICIENT -> player.sendMessage(plugin.message("shop-insufficient",
                     "needed", plugin.formatBalance(result.needed),
-                    "price", plugin.formatBalance(entry.price),
+                    "price", plugin.formatBalance(result.pricePaid),
+                    "base_price", plugin.formatBalance(entry.price),
                     "balance", plugin.formatBalance(result.balance),
                     "item", entry.itemName(plugin, number)));
             case BLOCKED -> player.sendMessage(plugin.message("shop-balances-invalid"));
+            case OUT_OF_STOCK -> player.sendMessage(plugin.message("shop-out-of-stock"));
+            case UNAVAILABLE -> player.sendMessage(plugin.message("shop-unavailable"));
             case INVALID -> {
             }
         }

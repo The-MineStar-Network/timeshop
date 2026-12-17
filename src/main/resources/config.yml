@@ -38,7 +38,20 @@ shop:
   price-lore:
     - "&7Price: &e%price% %time_name%"
     - "&7Amount: &f%amount%"
+    - "&7Stock: &f%stock%"
     - "&eClick to buy"
+  # Optional extra lore lines shown while a sale is active.
+  sale-lore:
+    - "&c&lSALE &7- was &f%base_price% %time_name%"
+  # Optional extra lore lines shown when an available-end time is set.
+  available-until-lore:
+    - "&7Available until: &f%available_until%"
+  sold-out-lore: "&cSOLD OUT"
+  unlimited-stock-text: "Unlimited"
+  sold-out-text: "SOLD OUT"
+  # Format and timezone used for sale/availability dates in lore and commands.
+  time-format: "yyyy-MM-dd HH:mm"
+  time-zone: "UTC"
 
 updates:
   # Allows /timeadmin update to download a newer jar from a direct URL.
@@ -60,10 +73,12 @@ messages:
   shop-purchased-dropped: "&aPurchased &f%amount%x %item% &afor &e%price% %time_name%&a. &e%dropped% &adropped at your feet. Balance: &e%balance%"
   shop-insufficient: "&cYou need &e%needed% %time_name% &cmore for that."
   shop-balances-invalid: "&cPurchases are temporarily disabled because balances.yml is invalid."
+  shop-out-of-stock: "&cThat item is sold out."
+  shop-unavailable: "&cThat item is not available right now."
   shop-empty: "&7The Time Shop is empty."
   shop-player-only: "&cOnly players can open the Time Shop."
   admin-no-permission: "&cYou do not have permission to use TimeShop admin commands."
-  admin-usage: "&eUsage: /timeadmin <shop add <price> <amount>|shop remove <number>|shop list|give <player> <amount>|take <player> <amount>|reload|update|selftest>"
+  admin-usage: "&eUsage: /timeadmin <shop add <price> <amount>|shop remove <number>|shop stock <number> <amount>|shop list|give <player> <amount>|take <player> <amount>|reload|update|selftest>"
   admin-player-only: "&cOnly players can add held items to the shop."
   admin-player-not-found: "&cPlayer not found: &f%player%"
   admin-hold-item: "&cYou must hold an item to add it to the shop."
@@ -75,6 +90,8 @@ messages:
   admin-shop-full: "&cThe shop is full (%max% items max)."
   admin-added: "&aAdded shop item &f#%number%&a: &f%item% &7x%amount% &afor &e%price% %time_name%&a."
   admin-removed: "&aRemoved shop item &f#%number%&a."
+  admin-stock-set: "&aSet stock for item &f#%number% &ato &f%stock%&a."
+  admin-invalid-stock: "&cStock must be -1 (unlimited) or 0 or more."
   admin-not-found: "&cNo shop item with number &f%number%&c."
   admin-list-header: "&eTime Shop items:"
   admin-list-line: "&f#%number% &7- &f%item% &7x%amount% &7- &e%price% %time_name%"

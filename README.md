@@ -13,7 +13,7 @@ Repository: https://github.com/The-MineStar-Network/timeshop
 
 ## Install
 
-1. Put `TimeShop-1.1.4.jar` in the server's `plugins/` folder.
+1. Put `TimeShop-1.2.0.jar` in the server's `plugins/` folder.
 2. Start the server. `plugins/TimeShop/config.yml`, `shop.yml` and `balances.yml`
    are created as needed.
 3. Optional: install PlaceholderAPI and restart to register the `timeshop`
@@ -52,6 +52,12 @@ Repository: https://github.com/The-MineStar-Network/timeshop
 - Clicking an offer buys `amount` of the item for `price` Time. Purchases
   deliver stacks up to the item's max stack size; any overflow is dropped at
   the player's feet.
+- Offers can have limited stock. Stock counts individual item units; a purchase
+  subtracts `amount` and refuses the sale when fewer than `amount` remain.
+- Offers can have a sale price, an optional sale window, and an optional
+  availability window. Expired or not-yet-available offers are hidden from the
+  GUI and rejected if a stale GUI tries to buy them.
+- Each offer can run console commands after a successful purchase.
 - The GUI is read-only: clicks and drags in the shop are cancelled.
 - `shop.rows` (1 to 6) controls the GUI size and capacity (`rows * 9`).
 
@@ -64,6 +70,8 @@ Admin commands require `timeshop.admin` (default: op).
   editable `name` and `lore` fields.
 - `/timeadmin shop remove <item number>` removes the offer by its 1-based
   number.
+- `/timeadmin shop stock <item number> <amount>` sets remaining stock. Use `-1`
+  for unlimited.
 - `/timeadmin shop list` lists offers with their numbers, prices and amounts.
 - `/timeadmin give <player> <amount>` gives Time to an online or cached player.
 - `/timeadmin take <player> <amount>` takes Time, clamping the balance at zero.
@@ -83,11 +91,19 @@ items:
     item: "<base64 of the base item>"
     price: 100.0
     amount: 5
+    stock: -1
     name: "&bDiamond"
     lore:
       - "&7A shiny gem."
     price-lore:
       - "&7Cost: &e%price% %time_name%"
+    sale-price: 75.0
+    sale-start: "2026-12-20T00:00:00Z"
+    sale-end: "2026-12-27T00:00:00Z"
+    available-start: "2026-12-20T00:00:00Z"
+    available-end: "2026-12-31T00:00:00Z"
+    buy-commands:
+      - "say %player% bought %amount%x %item% for %price%"
 ```
 
 - `item` is the full base item written by `/timeadmin shop add`; `material` is
@@ -96,10 +112,24 @@ items:
   duplicated and is best left alone.
 - `price` is the cost in Time; `amount` is the quantity delivered per purchase
   (1 to 64).
+- `stock` is individual item units. `-1` means unlimited; `0` is sold out.
+- `sale-price` is the discounted price. `sale-start` and `sale-end` are optional
+  boundaries for the sale.
+- `available-start` and `available-end` are optional boundaries for the whole
+  offer. Outside them the offer is hidden and cannot be bought.
+- Time values accept ISO-8601 such as `2026-12-20T18:00:00Z`, or the
+  `shop.time-format` pattern in `shop.time-zone`.
+- `buy-commands` runs as the console after a successful purchase. Supported
+  placeholders: `%player%`, `%uuid%`, `%world%`, `%item%`, `%amount%`,
+  `%price%`, `%base_price%`, `%balance%`, `%number%`, `%stock%` and
+  `%time_name%`.
 - `name` and `lore` replace the base item's display name and lore.
 - `price-lore` overrides the global `shop.price-lore` list for that item.
-- Placeholders in `name`, `lore` and `price-lore`: `%price%`, `%amount%`,
-  `%number%`, `%item%`, `%time_name%`.
+- Placeholders in `name`, `lore` and `price-lore`: `%price%`, `%base_price%`,
+  `%sale_price%`, `%sale%`, `%sale_ends%`, `%available_until%`, `%stock%`,
+  `%sold_out%`, `%amount%`, `%number%`, `%item%` and `%time_name%`.
+- Custom item NBT and persistent data components are stored in the base64
+  `item` field, so they survive `shop.yml` saves and purchases.
 - If `shop.yml` cannot be parsed or its `items` value is not a list, the file is
   copied to `shop.yml.invalid.bak` and the shop loads empty so the bad file is
   not silently lost; shop edits are blocked until it is repaired and reloaded.
@@ -158,9 +188,12 @@ Expansion identifier: `timeshop`
   `earning.per-hour`, `earning.afk-per-second`, `earning.afk-per-minute`,
   `earning.afk-per-hour`, `earning.afk-after-seconds`,
   `earning.save-interval-seconds`
-- `shop.rows`, `shop.title`, `shop.price-lore`
-- `updates.enabled`, `updates.url`, `updates.sha256`, `updates.allow-http`,
-  `updates.allow-unverified`
+- `shop.rows`, `shop.title`, `shop.price-lore`, `shop.sale-lore`,
+  `shop.available-until-lore`, `shop.sold-out-lore`,
+  `shop.unlimited-stock-text`, `shop.sold-out-text`, `shop.time-format`,
+  `shop.time-zone`
+- `updates.enabled`, `updates.url`, `updates.checksum-url`,
+  `updates.sha256`, `updates.allow-http`, `updates.allow-unverified`
 - All player and admin messages under `messages`
 
 Colors use `&` codes or `&#rrggbb` hex colors.
@@ -169,8 +202,8 @@ Colors use `&` codes or `&#rrggbb` hex colors.
 
 - Built with JDK 25 targeting Java 21 against Paper API `26.3.build.244-stable`.
 - Loaded on Paper 26.3 build 244 with PlaceholderAPI 2.12.3; `/plugins` listed
-  `TimeShop 1.1.4`, and the `timeshop` expansion registered successfully.
-- `timeadmin selftest` printed `[SELFTEST] PASS` with 145 checks: config keys and
+  `TimeShop 1.2.0`, and the `timeshop` expansion registered successfully.
+- `timeadmin selftest` printed `[SELFTEST] PASS` with 169 checks: config keys and
   messages, per-second and AFK earning rates, AFK bypass, balance add/remove and
   zero clamp, formatting, PlaceholderAPI placeholders, shop add/list/remove,
   editable name/lore and global or per-item price lore, shop.yml persistence,
@@ -180,7 +213,9 @@ Colors use `&` codes or `&#rrggbb` hex colors.
   and shifted stale-GUI behavior, insufficient balance, and admin permission
   gating. It also covers update checksum validation, prerelease version
   ordering, invalid-class jar rejection, backup, install and up-to-date paths;
-  the live URL is not called during the test.
+  the live URL is not called during the test. Advanced shop tests cover limited
+  stock, sale windows, availability windows, console buy commands and custom
+  NBT preservation through save, reload and purchase.
 - Re-ran the self-test with `earning.interval: MINUTE` and per-minute rates
   2.0/0.25; `[SELFTEST] PASS` again. `verification.log` contains the
   default-second and alternate-minute runs.
@@ -195,7 +230,7 @@ JAVA_HOME=/home/hraspberrypi/tools/jdk-25.0.5+8 \
 /home/hraspberrypi/antciv-build/maven/bin/mvn -DskipTests clean package
 ```
 
-The jar is written to `target/TimeShop-1.1.4.jar`.
+The jar is written to `target/TimeShop-1.2.0.jar`.
 
 ## Source layout
 

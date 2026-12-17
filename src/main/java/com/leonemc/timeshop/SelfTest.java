@@ -7,7 +7,9 @@ import java.lang.reflect.Proxy;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.charset.StandardCharsets;
+import java.time.Instant;
 import java.util.ArrayList;
+import java.util.Base64;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
@@ -20,9 +22,11 @@ import java.util.jar.JarOutputStream;
 import java.util.zip.ZipEntry;
 
 import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
+import org.bukkit.NamespacedKey;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.World;
 import org.bukkit.command.CommandSender;
@@ -37,6 +41,7 @@ import org.bukkit.inventory.InventoryView;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.PlayerInventory;
 import org.bukkit.inventory.meta.ItemMeta;
+import org.bukkit.persistence.PersistentDataType;
 
 /** Headless checks that run from the console with /timeadmin selftest. */
 final class SelfTest {
@@ -91,14 +96,30 @@ final class SelfTest {
             check(failures, sender, plugin.getConfig().isString("shop.title"), "config has 'shop.title'");
             check(failures, sender, plugin.getConfig().isList("shop.price-lore"),
                     "config has 'shop.price-lore'");
+            check(failures, sender, plugin.getConfig().isList("shop.sale-lore"),
+                    "config has 'shop.sale-lore'");
+            check(failures, sender, plugin.getConfig().isList("shop.available-until-lore"),
+                    "config has 'shop.available-until-lore'");
+            check(failures, sender, plugin.getConfig().isString("shop.sold-out-lore"),
+                    "config has 'shop.sold-out-lore'");
+            check(failures, sender, plugin.getConfig().isString("shop.unlimited-stock-text"),
+                    "config has 'shop.unlimited-stock-text'");
+            check(failures, sender, plugin.getConfig().isString("shop.sold-out-text"),
+                    "config has 'shop.sold-out-text'");
+            check(failures, sender, plugin.getConfig().isString("shop.time-format"),
+                    "config has 'shop.time-format'");
+            check(failures, sender, plugin.getConfig().isString("shop.time-zone"),
+                    "config has 'shop.time-zone'");
 
             for (String key : List.of("shop-purchased", "shop-purchased-dropped", "shop-insufficient",
-                    "shop-balances-invalid", "shop-empty", "shop-player-only",
+                    "shop-balances-invalid", "shop-out-of-stock", "shop-unavailable",
+                    "shop-empty", "shop-player-only",
                     "admin-no-permission", "admin-usage",
                     "admin-player-only", "admin-player-not-found", "admin-hold-item",
                     "admin-invalid-price", "admin-invalid-amount", "admin-invalid-currency",
                     "admin-shop-invalid", "admin-balances-invalid",
-                    "admin-shop-full", "admin-added", "admin-removed", "admin-not-found",
+                    "admin-shop-full", "admin-added", "admin-removed", "admin-stock-set",
+                    "admin-invalid-stock", "admin-not-found",
                     "admin-list-header", "admin-list-line", "admin-list-empty", "admin-give",
                     "admin-take", "admin-give-notify", "admin-take-notify", "admin-reloaded",
                     "update-disabled", "update-no-url", "update-insecure-url",
@@ -123,6 +144,7 @@ final class SelfTest {
             testUpdate(plugin, adminCommand, sender, failures);
             testShop(plugin, shopCommand, adminCommand, sender, failures, cleanupBalances,
                     baseShopCount, cleanupShopIds);
+            testAdvancedShop(plugin, sender, failures, cleanupBalances, cleanupShopIds);
         } catch (Throwable throwable) {
             failures.add("unexpected exception: " + throwable);
             plugin.getLogger().warning("[SELFTEST] Exception: " + throwable);
@@ -536,6 +558,14 @@ final class SelfTest {
                         "number", numberA, "item", addedA.itemName(plugin, numberA),
                         "amount", addedA.amount, "price", plugin.formatBalance(addedA.price))),
                 "/timeadmin shop add reports the new shop number");
+        admin.messages.clear();
+        adminCommand.execute(admin.proxy, "timeadmin",
+                new String[]{"shop", "stock", Integer.toString(numberA), "10"});
+        check(failures, sender, shop.entries().get(numberA - 1).stock == 10
+                        && !admin.messages.isEmpty()
+                        && admin.messages.get(admin.messages.size() - 1).equals(
+                        plugin.message("admin-stock-set", "number", numberA, "stock", "10")),
+                "/timeadmin shop stock updates limited stock");
 
         admin.heldItem = new ItemStack(Material.EMERALD, 1);
         boolean handledB = adminCommand.execute(admin.proxy, "timeadmin",
@@ -764,6 +794,134 @@ final class SelfTest {
                         && admin.messages.get(admin.messages.size() - 1).equals(
                         plugin.message("admin-removed", "number", shiftedNumber)),
                 "/timeadmin shop remove reports the shifted number");
+    }
+
+    private static void testAdvancedShop(TimeShopPlugin plugin, CommandSender sender,
+                                         List<String> failures, Set<UUID> cleanupBalances,
+                                         List<UUID> cleanupShopIds) {
+        ShopManager shop = plugin.getShopManager();
+        TimeManager time = plugin.getTimeManager();
+        Instant now = Instant.now();
+
+        ItemStack nbtItem = new ItemStack(Material.PAPER);
+        ItemMeta nbtMeta = nbtItem.getItemMeta();
+        NamespacedKey nbtKey = new NamespacedKey(plugin, "selftest_token");
+        nbtMeta.getPersistentDataContainer().set(nbtKey, PersistentDataType.STRING, "keep-me");
+        nbtMeta.displayName(Text.parse("&eNBT Ticket"));
+        nbtItem.setItemMeta(nbtMeta);
+
+        Map<String, Object> advancedMap = new LinkedHashMap<>();
+        advancedMap.put("item", Base64.getEncoder().encodeToString(nbtItem.serializeAsBytes()));
+        advancedMap.put("price", 20.0);
+        advancedMap.put("amount", 3);
+        advancedMap.put("stock", 3);
+        advancedMap.put("sale-price", 5.0);
+        advancedMap.put("sale-start", now.minusSeconds(60).toString());
+        advancedMap.put("sale-end", now.plusSeconds(3600).toString());
+        advancedMap.put("available-start", now.minusSeconds(60).toString());
+        advancedMap.put("available-end", now.plusSeconds(3600).toString());
+        advancedMap.put("buy-commands", List.of(
+                "say timeshop-selftest %player% %amount% %price% %stock%"));
+
+        ShopEntry advanced = ShopEntry.fromMap(plugin, advancedMap);
+        check(failures, sender, advanced != null, "advanced shop entry parses");
+        if (advanced == null) {
+            return;
+        }
+        check(failures, sender, advanced.stock == 3
+                        && advanced.saleActive(now)
+                        && advanced.effectivePrice(now) == 5.0
+                        && advanced.isAvailable(now),
+                "stock, sale price and availability parse from shop.yml");
+        check(failures, sender, advanced.buyCommands.size() == 1,
+                "buy commands parse from shop.yml");
+
+        int number = shop.addEntry(advanced);
+        cleanupShopIds.add(advanced.id);
+        check(failures, sender, number > 0, "advanced shop entry can be added");
+        if (number < 1) {
+            return;
+        }
+
+        ItemStack display = advanced.displayItem(plugin, number, now);
+        StringBuilder displayTextBuilder = new StringBuilder();
+        if (display.getItemMeta().lore() != null) {
+            for (Component line : display.getItemMeta().lore()) {
+                displayTextBuilder.append(PlainTextComponentSerializer.plainText().serialize(line));
+            }
+        }
+        String displayText = displayTextBuilder.toString();
+        check(failures, sender, displayText.contains("SALE"),
+                "sale lore is shown for an active sale");
+
+        shop.flushSync();
+        ShopEntry saved = null;
+        for (ShopEntry candidate : shop.readDiskForTest()) {
+            if (candidate.id.equals(advanced.id)) {
+                saved = candidate;
+                break;
+            }
+        }
+        check(failures, sender, saved != null
+                        && "keep-me".equals(saved.baseItem.getItemMeta()
+                        .getPersistentDataContainer().get(nbtKey, PersistentDataType.STRING)),
+                "custom NBT data is saved in shop.yml");
+
+        UUID buyerId = UUID.randomUUID();
+        cleanupBalances.add(buyerId);
+        time.setBalanceForTest(buyerId, 100.0);
+        FakePlayer buyer = new FakePlayer("NbtBuyer", buyerId, Set.of(), null);
+        int index = shop.indexOf(advanced.id);
+        ShopManager.PurchaseResult result = shop.purchase(buyer.proxy, index, time);
+        check(failures, sender, result.status == ShopManager.PurchaseStatus.SUCCESS
+                        && result.pricePaid == 5.0
+                        && result.stockAfter == 0
+                        && near(result.balance, 95.0),
+                "sale price is charged and limited stock is decremented");
+        boolean nbtDelivered = false;
+        for (ItemStack item : buyer.inventoryItems) {
+            if (item.getType() == Material.PAPER
+                    && "keep-me".equals(item.getItemMeta().getPersistentDataContainer()
+                    .get(nbtKey, PersistentDataType.STRING))) {
+                nbtDelivered = true;
+                break;
+            }
+        }
+        check(failures, sender, nbtDelivered,
+                "purchased items keep their custom NBT data");
+        List<String> rendered = advanced.renderedBuyCommands(plugin, buyer.proxy, number,
+                result.pricePaid, result.balance, result.stockAfter);
+        check(failures, sender, rendered.size() == 1 && rendered.get(0).contains("NbtBuyer")
+                        && rendered.get(0).contains("3")
+                        && rendered.get(0).contains("5.00"),
+                "buy commands expand player, amount and price placeholders");
+
+        ShopManager.PurchaseResult soldOut = shop.purchase(buyer.proxy,
+                shop.indexOf(advanced.id), time);
+        check(failures, sender, soldOut.status == ShopManager.PurchaseStatus.OUT_OF_STOCK,
+                "limited stock blocks purchases after it reaches zero");
+
+        Map<String, Object> expiredMap = new LinkedHashMap<>();
+        expiredMap.put("material", "STONE");
+        expiredMap.put("price", 1.0);
+        expiredMap.put("amount", 1);
+        expiredMap.put("available-end", Instant.now().minusSeconds(1).toString());
+        ShopEntry expired = ShopEntry.fromMap(plugin, expiredMap);
+        check(failures, sender, expired != null
+                        && !expired.isAvailable(Instant.now()),
+                "limited-time availability expires entries");
+
+        Map<String, Object> futureSaleMap = new LinkedHashMap<>();
+        futureSaleMap.put("material", "STONE");
+        futureSaleMap.put("price", 10.0);
+        futureSaleMap.put("amount", 1);
+        futureSaleMap.put("sale-price", 2.0);
+        futureSaleMap.put("sale-start", Instant.now().plusSeconds(3600).toString());
+        ShopEntry futureSale = ShopEntry.fromMap(plugin, futureSaleMap);
+        check(failures, sender, futureSale != null
+                        && !futureSale.saleActive(Instant.now())
+                        && futureSale.effectivePrice(Instant.now()) == 10.0,
+                "future sales do not affect the current price");
     }
 
     private static boolean finish(CommandSender sender, List<String> failures) {

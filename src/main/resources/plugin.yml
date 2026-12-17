@@ -1,5 +1,5 @@
 name: TimeShop
-version: '1.1.4'
+version: '1.2.0'
 main: com.leonemc.timeshop.TimeShopPlugin
 api-version: '26.3'
 author: LeoneMC
@@ -13,7 +13,7 @@ commands:
     usage: /timeshop
   timeadmin:
     description: Manage TimeShop balances and shop items.
-    usage: /timeadmin <shop add <price> <amount>|shop remove <number>|shop list|give <player> <amount>|take <player> <amount>|reload|update|selftest>
+    usage: /timeadmin <shop add <price> <amount>|shop remove <number>|shop stock <number> <amount>|shop list|give <player> <amount>|take <player> <amount>|reload|update|selftest>
 
 permissions:
   timeshop.admin:

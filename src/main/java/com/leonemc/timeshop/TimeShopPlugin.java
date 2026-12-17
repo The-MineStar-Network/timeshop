@@ -2,6 +2,10 @@ package com.leonemc.timeshop;
 
 import java.io.File;
 import java.math.BigDecimal;
+import java.time.Instant;
+import java.time.ZoneId;
+import java.time.ZoneOffset;
+import java.time.format.DateTimeFormatter;
 import java.util.Locale;
 import java.util.Map;
 
@@ -186,6 +190,34 @@ public final class TimeShopPlugin extends JavaPlugin {
         return BigDecimal.valueOf(roundCurrency(value)).stripTrailingZeros().toPlainString();
     }
 
+    public ZoneId shopTimeZone() {
+        String zone = getConfig().getString("shop.time-zone", "UTC");
+        if (zone == null || zone.isBlank()) {
+            return ZoneOffset.UTC;
+        }
+        try {
+            return ZoneId.of(zone);
+        } catch (RuntimeException exception) {
+            return ZoneOffset.UTC;
+        }
+    }
+
+    public DateTimeFormatter shopTimeFormatter() {
+        String pattern = getConfig().getString("shop.time-format", "yyyy-MM-dd HH:mm");
+        if (pattern == null || pattern.isBlank()) {
+            return DateTimeFormatter.ISO_LOCAL_DATE_TIME;
+        }
+        try {
+            return DateTimeFormatter.ofPattern(pattern, Locale.ROOT);
+        } catch (IllegalArgumentException exception) {
+            return DateTimeFormatter.ISO_LOCAL_DATE_TIME;
+        }
+    }
+
+    public String formatShopTime(Instant instant) {
+        return shopTimeFormatter().withZone(shopTimeZone()).format(instant);
+    }
+
     public String applyPlaceholders(String template, Map<String, String> placeholders) {
         String output = template == null ? "" : template;
         for (Map.Entry<String, String> entry : placeholders.entrySet()) {
@@ -202,10 +234,12 @@ public final class TimeShopPlugin extends JavaPlugin {
             case "shop-purchased-dropped" -> "&aPurchased &f%amount%x %item% &afor &e%price% %time_name%&a. &e%dropped% &adropped at your feet. Balance: &e%balance%";
             case "shop-insufficient" -> "&cYou need &e%needed% %time_name% &cmore for that.";
             case "shop-balances-invalid" -> "&cPurchases are temporarily disabled because balances.yml is invalid.";
+            case "shop-out-of-stock" -> "&cThat item is sold out.";
+            case "shop-unavailable" -> "&cThat item is not available right now.";
             case "shop-empty" -> "&7The Time Shop is empty.";
             case "shop-player-only" -> "&cOnly players can open the Time Shop.";
             case "admin-no-permission" -> "&cYou do not have permission to use TimeShop admin commands.";
-            case "admin-usage" -> "&eUsage: /timeadmin <shop add <price> <amount>|shop remove <number>|shop list|give <player> <amount>|take <player> <amount>|reload|update|selftest>";
+            case "admin-usage" -> "&eUsage: /timeadmin <shop add <price> <amount>|shop remove <number>|shop stock <number> <amount>|shop list|give <player> <amount>|take <player> <amount>|reload|update|selftest>";
             case "admin-player-only" -> "&cOnly players can add held items to the shop.";
             case "admin-player-not-found" -> "&cPlayer not found: &f%player%";
             case "admin-hold-item" -> "&cYou must hold an item to add it to the shop.";
@@ -217,6 +251,8 @@ public final class TimeShopPlugin extends JavaPlugin {
             case "admin-shop-full" -> "&cThe shop is full (%max% items max).";
             case "admin-added" -> "&aAdded shop item &f#%number%&a: &f%item% &7x%amount% &afor &e%price% %time_name%&a.";
             case "admin-removed" -> "&aRemoved shop item &f#%number%&a.";
+            case "admin-stock-set" -> "&aSet stock for item &f#%number% &ato &f%stock%&a.";
+            case "admin-invalid-stock" -> "&cStock must be -1 (unlimited) or 0 or more.";
             case "admin-not-found" -> "&cNo shop item with number &f%number%&c.";
             case "admin-list-header" -> "&eTime Shop items:";
             case "admin-list-line" -> "&f#%number% &7- &f%item% &7x%amount% &7- &e%price% %time_name%";
