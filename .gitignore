@@ -2,3 +2,5 @@ target/
 testserver/
 .idea/
 *.iml
+TimeShop.jar
+TimeShop.jar.sha256

@@ -3,7 +3,7 @@
 A Paper plugin that adds a configurable **Time** currency, passive earning with
 AFK support, a chest-GUI shop, admin commands, and a PlaceholderAPI expansion.
 
-Repository: https://github.com/RobIsACoder/timeshop
+Repository: https://github.com/The-MineStar-Network/timeshop
 
 ## Requirements
 
@@ -13,7 +13,7 @@ Repository: https://github.com/RobIsACoder/timeshop
 
 ## Install
 
-1. Put `TimeShop-1.1.3.jar` in the server's `plugins/` folder.
+1. Put `TimeShop-1.1.4.jar` in the server's `plugins/` folder.
 2. Start the server. `plugins/TimeShop/config.yml`, `shop.yml` and `balances.yml`
    are created as needed.
 3. Optional: install PlaceholderAPI and restart to register the `timeshop`
@@ -113,14 +113,16 @@ and replaces the running plugin file. Restart the server afterward.
 ```yaml
 updates:
   enabled: true
-  url: "https://api.github.com/repos/RobIsACoder/timeshop/contents/TimeShop.jar?ref=main"
-  checksum-url: "https://api.github.com/repos/RobIsACoder/timeshop/contents/TimeShop.jar.sha256?ref=main"
+  url: "https://github.com/The-MineStar-Network/timeshop/releases/latest/download/TimeShop.jar"
+  checksum-url: "https://github.com/The-MineStar-Network/timeshop/releases/latest/download/TimeShop.jar.sha256"
   sha256: ""
   allow-http: false
   allow-unverified: false
 ```
 
-- Other direct jar URLs and GitHub release asset URLs work as well.
+- The repository publishes release assets with fixed names, so
+  `/releases/latest/download/...` always points at the newest build. Other
+  direct jar URLs also work.
 - `checksum-url` is used when `sha256` is blank. It reads the first 64-hex token
   from the checksum file, so replacing the jar only requires updating
   `TimeShop.jar.sha256`.
@@ -167,7 +169,7 @@ Colors use `&` codes or `&#rrggbb` hex colors.
 
 - Built with JDK 25 targeting Java 21 against Paper API `26.3.build.244-stable`.
 - Loaded on Paper 26.3 build 244 with PlaceholderAPI 2.12.3; `/plugins` listed
-  `TimeShop 1.1.3`, and the `timeshop` expansion registered successfully.
+  `TimeShop 1.1.4`, and the `timeshop` expansion registered successfully.
 - `timeadmin selftest` printed `[SELFTEST] PASS` with 145 checks: config keys and
   messages, per-second and AFK earning rates, AFK bypass, balance add/remove and
   zero clamp, formatting, PlaceholderAPI placeholders, shop add/list/remove,
@@ -193,7 +195,7 @@ JAVA_HOME=/home/hraspberrypi/tools/jdk-25.0.5+8 \
 /home/hraspberrypi/antciv-build/maven/bin/mvn -DskipTests clean package
 ```
 
-The jar is written to `target/TimeShop-1.1.3.jar`.
+The jar is written to `target/TimeShop-1.1.4.jar`.
 
 ## Source layout
 
